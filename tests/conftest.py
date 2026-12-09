@@ -31,6 +31,8 @@ def isolated_store(tmp_path: Path, monkeypatch: pytest.MonkeyPatch):
         rerank_model="",  # pas de cross-encoder à télécharger
         hybrid_search=True,
         llm_provider="ollama",
+        ollama_model="qwen2.5:7b",  # indépendant du .env local (absent en CI)
+        ollama_fallback_model="llama3.2",
     )
     for module in (config, vectorstore, ingest, rag, llm):
         monkeypatch.setattr(module, "settings", test_settings)
