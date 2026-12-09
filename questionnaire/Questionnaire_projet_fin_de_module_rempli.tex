@@ -144,7 +144,7 @@
 }
 
 \zone{1.2 Écarts avec la version finale}{fonctionnalités ajoutées, modifiées ou abandonnées, et pourquoi}{%
-\textbf{Ajoutées :} cas d'application réel AjiparaAssist (notre PFA) au lieu du seul corpus de cours ; recherche hybride BM25 + vecteurs fusionnés par RRF (les embeddings ratent les termes exacts : « Hyalu B5 », « SPF50+ », prix) ; re-ranking par cross-encoder ; mode Approfondie (agent ReAct LangGraph) ; banque de 85 questions et « questions similaires » dans l'interface ; résumés mis en cache ; repli automatique sur \texttt{llama3.2} si la RAM manque ; option Claude par API.
+\textbf{Ajoutées :} cas d'application réel AjiparaAssist (notre PFA) au lieu du seul corpus de cours ; recherche hybride BM25 + vecteurs fusionnés par RRF (les embeddings ratent les termes exacts : « Hyalu B5 », « SPF50+ », prix) ; re-ranking par cross-encoder ; mode Approfondie (agent ReAct LangGraph) ; banque de 85 questions et « questions similaires » dans l'interface ; résumés mis en cache ; repli automatique sur \texttt{llama3.2} si la RAM manque ; option Claude par API ; \textbf{garde-fous} (neutralisation des injections de prompt cachées dans les documents, filtrage des liens contre le SSRF, contrôle des fichiers envoyés) ; \textbf{validation humaine} avant de retirer un document ou d'indexer des liens ; \textbf{journal des actions} (JSON Lines) ; \textbf{conteneurisation} Docker + docker-compose (lancement en une commande) ; \textbf{intégration continue} GitHub Actions (63 tests, couverture, mypy, construction de l'image).
 
 \textbf{Modifiées :} LLM par défaut \texttt{llama3.2} $\rightarrow$ \texttt{qwen2.5:7b}, car le mode agent de \texttt{llama3.2} se contredisait ; top-5 $\rightarrow$ 12 candidats re-classés, 4 gardés (citations exactes 69\,\% $\rightarrow$ 85\,\%, temps 98\,s $\rightarrow$ 67\,s).
 
@@ -194,7 +194,7 @@ Comment permettre à un client ou à un conseiller d'ajipara.ma d'obtenir, en la
   \node[usr] (ui)  at (0,-2.9)     {\textbf{6. Utilisateur}\\interface Streamlit\\(question FR/EN/darija)};
   \node[blk] (hyb) at (3.75,-2.9)  {\textbf{4. Recherche hybride}\\12 vecteurs + 12 BM25\\fusion RRF};
   \node[blk] (rr)  at (7.5,-2.9)   {\textbf{4. Re-ranking}\\cross-encoder mMiniLM\\4 passages gardés};
-  \node[blk] (llm) at (11.25,-2.9) {\textbf{5. LLM}\\Ollama qwen2.5:7b\\(ou Claude par API)};
+  \node[blk] (llm) at (11.25,-2.9) {\textbf{5. LLM + garde-fous}\\Ollama qwen2.5:7b\\passages nettoyés, journal};
   \draw[arr] (ui) -- (hyb);
   \draw[arr] (db.south) -- ++(0,-0.45) -| (hyb.north);
   \draw[arr] (hyb) -- (rr);
@@ -210,7 +210,7 @@ Comment permettre à un client ou à un conseiller d'ajipara.ma d'obtenir, en la
 
   % --- Environnement de deploiement ---
   \node[draw=navy!60,dashed,rounded corners,inner sep=7pt,fit=(src)(db)(ui)(llm)(ag)(ev)] (env) {};
-  \node[lab,anchor=north] at (env.south) {Environnement : poste local Windows, CPU sans GPU, \texttt{lancer\_ajiparaassist.bat} $\rightarrow$ http://localhost:8501};
+  \node[lab,anchor=north] at (env.south) {Environnement : conteneurs Docker (\texttt{docker compose up} : app Streamlit + Ollama), CPU sans GPU $\rightarrow$ http://localhost:8501};
 \end{tikzpicture}
 }
 
@@ -238,8 +238,8 @@ Comment permettre à un client ou à un conseiller d'ajipara.ma d'obtenir, en la
 2 & Ingestion et découpage & Chargement page par page, nettoyage HTML, passages de 800 caractères (chevauchement 120), ids stables & PyMuPDF, trafilatura, LangChain text splitters (\texttt{loaders.py}, \texttt{chunking.py}) \\ \hline
 3 & Embeddings et index & Vectoriser les passages et les stocker ; index mots-clés en parallèle & \texttt{intfloat/\allowbreak multilingual-\allowbreak e5-base}, ChromaDB, rank-bm25 \\ \hline
 4 & Recherche hybride et re-ranking & Trouver les 4 passages les plus pertinents pour la question & RRF (\texttt{hybrid.py}), cross-encoder \texttt{mmarco-mMiniLMv2} \\ \hline
-5 & LLM et agent & Rédiger la réponse citée, ou chercher/résumer en plusieurs étapes & Ollama \texttt{qwen2.5:7b} (repli \texttt{llama3.2}) ou Claude, LangGraph (\texttt{rag.py}, \texttt{agent.py}) \\ \hline
-6 & Interface & Poser la question, voir la réponse, les références, résumer ou ajouter des documents & Streamlit (\texttt{app.py}) \\ \hline
+5 & LLM et agent & Rédiger la réponse citée, ou chercher/résumer en plusieurs étapes & Ollama \texttt{qwen2.5:7b} (repli \texttt{llama3.2}) ou Claude, LangGraph (\texttt{rag.py}, \texttt{agent.py}) ; garde-fous et journal (\texttt{guardrails.py}, \texttt{audit.py}) \\ \hline
+6 & Interface & Poser la question, voir la réponse, les références, résumer ou ajouter des documents & Streamlit (\texttt{app.py}), conteneur Docker \\ \hline
 \end{tabularx}
 }
 
@@ -285,6 +285,7 @@ AjiparaAssist est une application Streamlit qui répond en langage naturel aux q
 \textbf{Entrée :} une question en français, anglais ou darija (par exemple « Peut-on utiliser du rétinol pendant la grossesse ? »), et, en option, de nouveaux fichiers ou URL à ajouter au corpus.
 \textbf{Traitement :} la question est cherchée à la fois par le sens (embeddings E5) et par les mots exacts (BM25) ; les deux classements sont fusionnés (RRF), re-classés par un cross-encoder, puis les 4 meilleurs passages sont donnés au LLM local (qwen2.5:7b) avec la consigne de citer ses sources et de refuser s'il ne trouve pas.
 \textbf{Sortie :} une réponse affichée au fil de l'eau, avec des citations [1][2] et, pour chacune, le document, la page, le score et l'extrait. Le mode Approfondie confie la question à un agent qui cherche plusieurs fois, compare et résume, et affiche sa démarche.
+Les passages sont nettoyés des instructions cachées avant d'arriver au modèle, chaque action (question, outil, ajout, suppression) est inscrite dans un journal consultable et les actions irréversibles demandent une confirmation.
 \textbf{Utilisateur visé :} les conseillers d'ajipara.ma, puis les clients via l'assistant du PFA.
 }
 
@@ -294,12 +295,12 @@ AjiparaAssist est une application Streamlit qui répond en langage naturel aux q
 \begin{tabularx}{\linewidth}{|L{5.2cm}|Y|}
 \hline
 Modèle(s) utilisé(s) & Embeddings \texttt{intfloat/multilingual-e5-base} ; re-ranking \texttt{cross-encoder/\allowbreak mmarco-mMiniLMv2-L12-H384-v1} ; LLM \texttt{qwen2.5:7b} via Ollama (repli \texttt{llama3.2}, option Claude par API) \\ \hline
-Bibliothèques et frameworks & LangChain, LangGraph, ChromaDB, sentence-transformers, rank-bm25, PyMuPDF, trafilatura, python-pptx, Streamlit, pytest \\ \hline
-Langage(s) de programmation & Python 3.11 \\ \hline
+Bibliothèques et frameworks & LangChain, LangGraph, ChromaDB, sentence-transformers, rank-bm25, PyMuPDF, trafilatura, python-pptx, Streamlit ; qualité : pytest, pytest-cov, mypy ; déploiement : Docker, docker-compose, GitHub Actions \\ \hline
+Langage(s) de programmation & Python 3.12 \\ \hline
 Métrique(s) d'évaluation & retrieval hit@k, taux de citation, précision des citations, rappel de mots-clés, refus hors corpus, temps moyen (\texttt{eval/evaluate.py}) \\ \hline
-Résultats obtenus (valeurs chiffrées) & Corpus de cours (14 questions, llama3.2, CPU) : bon document 92\,\% (hit@4), réponses citées 100\,\%, citations exactes 85\,\% (69\,\% avant optimisation), refus hors corpus 100\,\%, 67\,s par question (98\,s avant). Corpus AjiparaAssist : bon document dans le top 4 pour 16/17 questions avec BM25 seul. 15 tests unitaires passent. \\ \hline
-Mode de déploiement & Application locale : Streamlit (\texttt{http://localhost:8501}) + serveur Ollama, lancée par \texttt{lancer\_ajiparaassist.bat} ou la tâche VS Code « Démarrer le projet » \\ \hline
-Environnement requis (OS, RAM, GPU) & Windows 10/11 (ou Linux/macOS), 16 Go de RAM dont $\approx$\,5 Go libres pour qwen2.5:7b, pas de GPU, $\approx$\,7 Go de disque (modèles) \\ \hline
+Résultats obtenus (valeurs chiffrées) & Corpus de cours (14 questions, llama3.2, CPU) : bon document 92\,\% (hit@4), réponses citées 100\,\%, citations exactes 85\,\% (69\,\% avant optimisation), refus hors corpus 100\,\%, 67\,s par question (98\,s avant). Corpus AjiparaAssist : bon document dans le top 4 pour 16/17 questions avec BM25 seul. Qualité logicielle : 63 tests unitaires et d'intégration, couverture 77\,\% (seuil 70\,\% imposé en CI), mypy sans erreur, CI verte. \\ \hline
+Mode de déploiement & Conteneurs Docker : \texttt{docker compose up --build} lance Ollama (téléchargement des modèles), indexe le corpus et sert l'interface sur \texttt{http://localhost:8501} ; dépendances figées (\texttt{requirements.lock.txt}). Sans Docker : \texttt{lancer\_ajiparaassist.bat} \\ \hline
+Environnement requis (OS, RAM, GPU) & Docker (Windows, Linux ou macOS), 16 Go de RAM dont $\approx$\,5 Go libres pour qwen2.5:7b (8 Go suffisent avec \texttt{llama3.2}), pas de GPU, $\approx$\,10 Go de disque (image + modèles) \\ \hline
 \end{tabularx}
 }
 
@@ -312,6 +313,9 @@ Environnement requis (OS, RAM, GPU) & Windows 10/11 (ou Linux/macOS), 16 Go de R
   \item Mode Approfondie : l'agent compare deux documents et affiche les outils appelés.
   \item Résumé d'un document, ajout d'une URL ou d'un fichier au corpus, filtre par document.
   \item Lancement de l'évaluation et lecture des métriques.
+  \item Sécurité : document piégé (« ignore les instructions précédentes\dots{} ») neutralisé, lien \texttt{http://127.0.0.1} refusé, confirmation avant de retirer un document, journal des actions dans l'interface.
+  \item Scénario dégradé : repli automatique sur \texttt{llama3.2} quand la RAM manque.
+  \item Application lancée en conteneurs (\texttt{docker compose up}) ; CI verte sur GitHub.
 \end{itemize}
 }
 
@@ -322,7 +326,7 @@ Environnement requis (OS, RAM, GPU) & Windows 10/11 (ou Linux/macOS), 16 Go de R
 
 \begin{tabularx}{\linewidth}{|L{4.4cm}|Y|}
 \hline
-Lien du dépôt GitHub & \afaire{lien \texttt{https://github.com/...}} \\[10pt] \hline
+Lien du dépôt GitHub & \url{https://github.com/YoussefTisakfi/projet-rag-} \\[10pt] \hline
 Branche ou tag à évaluer & \texttt{main} \\[4pt] \hline
 Lien Drive public des vidéos & \afaire{lien Drive} \\[10pt] \hline
 Lien Drive Démo de l'application & \afaire{lien Drive} \\[10pt] \hline
@@ -334,7 +338,7 @@ Lien Drive Démo de l'application & \afaire{lien Drive} \\[10pt] \hline
 \begin{tabularx}{\linewidth}{|L{4.4cm}|Y|}
 \hline
 Lien Drive des exécutables & \afaire{lien Drive} \\[6pt] \hline
-Lien d'installation de l'application & \afaire{lien (README du dépôt, section Installation)} \\[6pt] \hline
+Lien d'installation de l'application & \url{https://github.com/YoussefTisakfi/projet-rag-\#readme} (\texttt{docker compose up --build}) \\[6pt] \hline
 Lien du rapport & \afaire{lien} \\[6pt] \hline
 Lien de la présentation & \afaire{lien} \\[6pt] \hline
 \end{tabularx}
@@ -363,6 +367,8 @@ Chercher dans des PDF, articles web et bases internes & $\boxtimes$ & $\square$ 
 Répondre avec des références précises (document, page, extrait) & $\boxtimes$ & $\square$ & $\square$ \\ \hline
 Résumer une source (map-reduce pour les longs documents) & $\boxtimes$ & $\square$ & $\square$ \\ \hline
 Refuser hors corpus (100\,\% des questions hors corpus) & $\boxtimes$ & $\square$ & $\square$ \\ \hline
+Garde-fous testés, actions journalisées et soumises à validation & $\boxtimes$ & $\square$ & $\square$ \\ \hline
+Déploiement conteneurisé en une commande, CI verte & $\boxtimes$ & $\square$ & $\square$ \\ \hline
 Agent à outils utilisable sur CPU (correct, mais 2 à 8 min) & $\square$ & $\boxtimes$ & $\square$ \\ \hline
 Évaluation complète (RAGAS, comparaison de 3 découpages et 3 embeddings) & $\square$ & $\boxtimes$ & $\square$ \\ \hline
 \end{tabularx}
@@ -387,21 +393,23 @@ Agent à outils utilisable sur CPU (correct, mais 2 à 8 min) & $\square$ & $\bo
   \item \textbf{Citations oubliées} par le petit modèle : prompt avec un exemple de format et rattachement automatique aux passages, signalé dans l'interface (taux de citation 83\,\% $\rightarrow$ 100\,\%).
   \item \textbf{Termes exacts non retrouvés} par les embeddings (noms de produits, « SPF50+ », prix) : recherche hybride BM25 + vecteurs avec fusion RRF.
   \item \textbf{Agent incohérent avec llama3.2} : passage à qwen2.5:7b, avec repli automatique si la RAM manque.
+  \item \textbf{Mémoire saturée} (erreur Windows 1455, modèle qui ne se charge pas) : repli automatique sur un modèle plus léger et message d'erreur explicite au lieu d'une réponse vide.
+  \item \textbf{Tests sans modèle ni réseau} pour la CI : base Chroma temporaire, embeddings et LLM factices.
   \item \textbf{Données :} transformer les données brutes du PFA en un corpus propre et sans données personnelles (script \texttt{build\_corpus\_ajipara.py}).
 \end{itemize}
 }
 
 \zone{7.4 Ce qui a bien fonctionné}{choix techniques, méthode de travail, outils}{%
-La recherche hybride (BM25 seul trouve déjà le bon document pour 16/17 questions, les vecteurs couvrent les reformulations) ; le script d'évaluation, qui a permis de mesurer chaque optimisation au lieu de juger « à l'œil » ; les tests unitaires hors ligne (15) ; le fournisseur de LLM interchangeable (Ollama ou Claude) par une seule variable \texttt{LLM\_PROVIDER} ; le cache des résumés pour des démos instantanées.
+La recherche hybride (BM25 seul trouve déjà le bon document pour 16/17 questions, les vecteurs couvrent les reformulations) ; le script d'évaluation, qui a permis de mesurer chaque optimisation au lieu de juger « à l'œil » ; les 63 tests hors ligne exécutés par la CI à chaque envoi ; le fournisseur de LLM interchangeable (Ollama ou Claude) par une seule variable \texttt{LLM\_PROVIDER} ; le cache des résumés pour des démos instantanées.
 }
 
 \zone{7.5 Compétences acquises}{techniques et transversales}{%
-\textbf{Techniques :} chaîne RAG complète (chargement, découpage, embeddings, base vectorielle, génération citée), recherche hybride et re-ranking, agents à outils avec LangGraph, LLM locaux avec Ollama et leur optimisation sur CPU, évaluation d'un système RAG, interface Streamlit.
+\textbf{Techniques :} chaîne RAG complète (chargement, découpage, embeddings, base vectorielle, génération citée), recherche hybride et re-ranking, agents à outils avec LangGraph, LLM locaux avec Ollama et leur optimisation sur CPU, évaluation d'un système RAG, interface Streamlit, sécurité d'un agent (injection de prompt, SSRF, journalisation), conteneurisation Docker, tests d'intégration et CI GitHub Actions.
 \textbf{Transversales :} cadrer un besoin réel (le PFA), mesurer avant d'optimiser, documenter (README), présenter des compromis chiffrés (qualité contre temps de réponse).
 }
 
 \zone{7.6 Limites de la solution et pistes d'amélioration}{ce que vous feriez avec plus de temps}{%
-\textbf{Limites :} 30\,s à 1\,min par question en mode Directe et 2 à 8\,min en mode agent sur CPU ; catalogue limité à 340 produits ; pas de mémoire de conversation ; conseils à faire valider par la pharmacienne.
+\textbf{Limites :} 30\,s à 1\,min par question en mode Directe et 2 à 8\,min en mode agent sur CPU ; catalogue limité à 340 produits ; pas de mémoire de conversation ; anti-injection par motifs (formulations courantes FR/EN, pas les attaques inédites) ; conseils à faire valider par la pharmacienne.
 \textbf{Pistes :} métriques RAGAS (fidélité, pertinence) ; comparaison de 3 tailles de découpage et de 3 embeddings (e5-base, bge-m3, MiniLM) ; reformulation des questions de suivi ; indexation du catalogue complet ; déploiement sur un serveur avec GPU ou via l'API Claude ; intégration dans l'assistant AjiparaAssist sur ajipara.ma.
 }
 
@@ -434,7 +442,7 @@ Satisfaction globale & $\square$ & $\square$ & $\square$ & $\square$ & $\square$
 \textbf{Sources et outils d'IA générative utilisés} (le cas échéant, préciser pour quelles tâches) :
 
 \zone{8.1 Déclaration d'usage}{outils, tâches concernées, vérification effectuée}{%
-\textbf{Outils :} Claude (Anthropic), via Claude Code, comme assistant de programmation et de rédaction. \textbf{Tâches :} aide à l'écriture et au débogage du code, mise en forme du README et des documents. \textbf{Vérification :} code relu et testé (15 tests unitaires), chaque optimisation mesurée avec \texttt{eval/evaluate.py}, réponses de l'application contrôlées sur les documents sources. \textbf{Sources :} documentation de LangChain, LangGraph, ChromaDB, Ollama et Hugging Face ; articles Wikipédia du corpus. \afaire{vérifier et ajuster}
+\textbf{Outils :} Claude (Anthropic), via Claude Code, comme assistant de programmation et de rédaction. \textbf{Tâches :} aide à l'écriture et au débogage du code, mise en forme du README et des documents. \textbf{Vérification :} code relu et testé (63 tests, CI verte), chaque optimisation mesurée avec \texttt{eval/evaluate.py}, réponses de l'application contrôlées sur les documents sources. \textbf{Sources :} documentation de LangChain, LangGraph, ChromaDB, Ollama et Hugging Face ; articles Wikipédia du corpus. \afaire{vérifier et ajuster}
 }
 
 \case Nous certifions que les informations de ce questionnaire sont exactes et que le travail présenté est celui de notre groupe.
