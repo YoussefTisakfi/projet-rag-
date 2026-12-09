@@ -210,10 +210,23 @@ def load_models() -> str | None:
     from docagent.vectorstore import warm_up as warm_up_search
 
     warm_up_search()
-    return warm_up_llm()  # message si repli sur le modèle de secours
+    try:
+        return warm_up_llm()  # message si repli sur le modèle de secours
+    except Exception as exc:  # Ollama arrêté ou injoignable : l'interface reste utilisable (mode Holler)
+        log_action("error", where="warm_up", error=f"{type(exc).__name__}: {exc}")
+        return (f"Le serveur de modèles (Ollama) est injoignable ({type(exc).__name__}). Les modes Directe et "
+                "Approfondie échoueront tant qu'il n'est pas lancé (« ollama serve ») ; le mode Holler fonctionne.")
 
 
 fallback_note = load_models()
+
+
+@st.cache_resource(show_spinner=False)
+def load_holler():
+    """Holler : notre petit LLM entraîné de zéro (models/holler/). None s'il n'a pas encore été entraîné."""
+    from docagent.holler import Holler
+
+    return Holler.load() if Holler.available() else None
 
 
 def passage_count() -> int:
@@ -251,7 +264,20 @@ def get_jobs() -> dict:
 
 def _run_job(job: dict, question: str, mode: str, src: str | None, history: list) -> None:
     try:
-        if mode == "Directe":
+        if mode == "Holler":
+            holler = load_holler()
+            if holler is None:
+                raise RuntimeError("Holler n'est pas entraîné : lancez « python -m docagent.holler.train ».")
+            job["stage"] = "Holler rédige"
+            check_question(question)
+            h = holler.answer(question)
+            log_action("holler.answer", actor="agent", question=question, source=h.source,
+                       refused=h.refused, confidence=round(h.confidence, 3), seconds=round(h.seconds, 2))
+            details = (f"- Source : {html.escape(h.citation)}\n" if h.citation else "- Aucune source : question non apprise\n")
+            details += f"- Confiance : {h.confidence:.0%} · temps : {h.seconds:.2f} s\n"
+            details += "- Modèle : Holler, entraîné de zéro sur les 117 questions de la FAQ"
+            job["result"] = (h.text, details, "Holler · source et confiance")
+        elif mode == "Directe":
             job["stage"] = "Recherche hybride dans le corpus"
             retrieved, chunks = stream_answer(question, source=src)
             job["stage"] = "Rédaction de la réponse"
@@ -437,8 +463,9 @@ with st.sidebar:
                         st.error(f"{u} : {exc}")
 
     st.markdown('<p class="side-label">Réponse</p>', unsafe_allow_html=True)
-    mode = st.segmented_control("Mode", ["Directe", "Approfondie"], default="Directe", label_visibility="collapsed") or "Directe"
-    st.caption("Directe : une recherche, une réponse sourcée. Approfondie : l'agent cherche plusieurs fois et résume (plus lent).")
+    mode = st.segmented_control("Mode", ["Directe", "Approfondie", "Holler"], default="Directe", label_visibility="collapsed") or "Directe"
+    st.caption("Directe : une recherche, une réponse sourcée. Approfondie : l'agent cherche plusieurs fois et résume (plus lent). "
+               "Holler : notre modèle entraîné de zéro sur la FAQ, répond en 1 à 2 s.")
     filter_source = st.selectbox("Limiter à un document", ["Tous les documents"] + sources,
                                  format_func=lambda s: s if s == "Tous les documents" else pretty_name(s))
     if st.session_state.get("messages") and st.button("Nouvelle conversation", icon=":material/restart_alt:", use_container_width=True):

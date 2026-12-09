@@ -75,6 +75,7 @@ extraites (ou rattachées par recouvrement lexical si le modèle oublie) → ent
 | `src/docagent/audit.py` | Journal des actions en JSON Lines (`data/logs/actions.jsonl`) |
 | `Dockerfile`, `docker-compose.yml` | Image de l'application + service Ollama : lancement en une commande |
 | `.github/workflows/ci.yml` | CI : tests + couverture (seuil 70 %), mypy, construction de l'image Docker |
+| `src/docagent/holler/` | **Holler** : petit LLM entraîné de zéro sur la FAQ (mode « Holler » de l'interface) |
 | `app.py` | Interface Streamlit : ajout de fichiers/URL, questions, références, résumé |
 | `.streamlit/config.toml` | Thème de l'interface (couleurs, polices) |
 | `eval/evaluate.py` | Évaluation : retrieval hit@k, précision des citations, refus hors corpus |
@@ -176,13 +177,56 @@ sans la perdre (la saisie est simplement bloquée jusqu'à la fin). Si le modèl
 au démarrage, l'interface bascule sur `OLLAMA_FALLBACK_MODEL` (llama3.2) et l'affiche dans un bandeau.
 Après une modification du code dans `src/docagent/`, redémarrer Streamlit.
 
+## Holler : notre modèle entraîné de zéro
+
+**Holler** est un petit modèle de langage que nous avons entraîné nous-mêmes, **sans aucun poids pré-entraîné** :
+le tokenizer (BPE, 2 000 tokens) et le transformer (type GPT, 4 couches, dimension 192, **2,19 M paramètres**)
+sont appris uniquement sur `data/ajipara/faq_conseils_dermo.md`, soit les 117 questions de la FAQ et leurs
+~960 formulations (français, anglais, darija). Il apprend à produire la réponse de la FAQ correspondant à une
+question, ou un refus pour les questions hors sujet.
+
+```bash
+python -m docagent.holler.train              # ~16 min sur CPU (40 époques), écrit models/holler/
+python -m docagent.holler.train --eval-only  # réévalue le modèle déjà entraîné
+```
+
+Dans l'interface : mode **Holler** (pas besoin d'Ollama). Le modèle entraîné est fourni dans `models/holler/`
+(`holler.pt` 8,8 Mo, `tokenizer.json`, `config.json`, `metrics.json`).
+
+| Code | Rôle |
+|---|---|
+| `src/docagent/holler/data.py` | Lecture de la FAQ, questions hors sujet, bruit (fautes de frappe), découpage entraînement / test |
+| `src/docagent/holler/model.py` | Tokenizer BPE et transformer décodeur écrits de zéro (attention causale, cache clé-valeur) |
+| `src/docagent/holler/train.py` | Entraînement (AdamW, warmup + cosinus, perte sur la réponse seulement), points de reprise, évaluation |
+| `src/docagent/holler/infer.py` | Génération gloutonne, citation de la question de la FAQ, garde-fous de refus |
+
+**Résultats** (`models/holler/metrics.json`). Une formulation par question n'a jamais été vue à l'entraînement :
+
+| Jeu | Bonne réponse | Juste quand il répond | Refus hors sujet | Temps moyen (max) |
+|---|---|---|---|---|
+| Formulations apprises | 100 % | 100 % | 100 % | 0,3 s (0,6 s) |
+| Formulations jamais vues, sans garde-fou | 45 % | 45 % | 22 % (2/9) | 0,3 s (0,7 s) |
+| Formulations jamais vues, **avec garde-fou** | 38 % | **67 %** | **100 %** (9/9) | 0,3 s (0,6 s) |
+
+Perte d'entraînement : 6,7 → 0,003 en 40 époques (16 min sur un i5-8350U, sans GPU).
+Le **garde-fou** refuse quand la question ressemble trop peu (trigrammes de caractères < 0,4) aux formulations
+apprises pour la réponse produite : sans lui, Holler répond avec 99 % de confiance même quand il se trompe.
+
+**Holler contre le RAG (qwen2.5:7b)** : Holler répond 100 à 300 fois plus vite et sans serveur de modèles, mais
+il ne connaît que les 117 réponses de la FAQ, recopiées mot pour mot ; il ne comprend pas une reformulation
+vraiment nouvelle (aucune connaissance générale du langage avec ~1 000 phrases d'entraînement) et ne peut ni
+combiner plusieurs documents ni citer le guide, le catalogue ou le web. Le RAG reste le mode par défaut ; Holler
+sert de réponse instantanée aux questions fréquentes. Le seuil du garde-fou a été choisi sur le petit jeu de
+test (9 questions hors sujet) : à confirmer sur davantage de questions.
+
 ## Qualité logicielle
 
-- **63 tests** (`tests/`) : unitaires (découpage, BM25/RRF, citations, garde-fous, journal) et d'intégration
+- **69 tests** (`tests/`) : unitaires (découpage, BM25/RRF, citations, garde-fous, journal, Holler) et d'intégration
   (indexation → recherche hybride → prompt → réponse citée → journal, sur une base Chroma temporaire avec
   embeddings et LLM factices : aucun modèle ni réseau requis, donc exécutables en CI).
-- **Couverture mesurée : 77 %** des lignes (`pytest --cov=docagent`), seuil de 70 % imposé en CI.
-  Les parties les moins couvertes sont celles qui demandent un vrai modèle (chargement Ollama, re-ranker).
+- **Couverture mesurée : 74 %** des lignes (`pytest --cov=docagent`), seuil de 70 % imposé en CI.
+  Les parties les moins couvertes sont celles qui demandent un vrai modèle (chargement Ollama, re-ranker)
+  et la boucle d'entraînement complète de Holler (testée sur un mini-modèle).
 - **Typage** : `mypy` sans erreur sur `src/docagent`.
 - **Dépendances figées** : `requirements.lock.txt` (utilisé par Docker et la CI).
 
@@ -202,7 +246,8 @@ Après une modification du code dans `src/docagent/`, redémarrer Streamlit.
 Exemples d'actions : `rag.answer`, `agent.tool.search_documents`, `ingest.url`, `index.delete_source`,
 `guardrail.injection_neutralized`, `guardrail.url_refused`.
 
-**Scénario dégradé** : si le modèle principal ne tient pas en mémoire, repli automatique sur `llama3.2` (bandeau
+**Scénario dégradé** : si Ollama est arrêté, l'interface s'ouvre quand même avec un bandeau et le mode Holler
+reste utilisable ; si le modèle principal ne tient pas en mémoire, repli automatique sur `llama3.2` (bandeau
 dans l'interface, `test_llm_falls_back_when_main_model_cannot_load`) ; si une génération échoue, le message d'erreur
 s'affiche au lieu d'une réponse vide ; un lien inaccessible n'interrompt pas l'indexation des autres.
 

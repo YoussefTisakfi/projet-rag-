@@ -26,6 +26,7 @@ COPY .streamlit ./.streamlit
 COPY assets ./assets
 COPY data/ajipara ./data/ajipara
 COPY data/questions.json data/sources_web.txt ./data/
+COPY models ./models
 COPY docker/entrypoint.sh ./docker/entrypoint.sh
 
 # Utilisateur non root (garde-fou : l'application n'a pas besoin des droits administrateur)

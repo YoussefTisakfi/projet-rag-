@@ -1,0 +1,240 @@
+{
+  "test, sans garde-fou": {
+    "faq_accuracy": 0.453,
+    "faq_n": 117,
+    "faq_answered": 117,
+    "precision_when_answering": 0.453,
+    "refusal_accuracy": 0.222,
+    "refusal_n": 9,
+    "mean_seconds": 0.312,
+    "max_seconds": 0.652,
+    "failures": [
+      {
+        "question": "wach creme dyal nhar nst3mlha f lil",
+        "obtenu": "Les deux protègent bien quand le SPF est élevé et qu'on en met assez. Le minéral (oxyde de zinc, dioxyde de titane) est ",
+        "confiance": 0.99
+      },
+      {
+        "question": "au bout de combien de temps ca marche",
+        "obtenu": "Bien boire est important pour la santé, mais au-delà d'une hydratation normale, boire davantage ne rend pas la peau plus",
+        "confiance": 0.986
+      },
+      {
+        "question": "wach khassni creme dyal l3inin",
+        "obtenu": "Oui : les UVA traversent les nuages et les vitres et provoquent taches et vieillissement. Au Maroc, un SPF 50 chaque mat",
+        "confiance": 0.998
+      },
+      {
+        "question": "wach zit t3wed creme",
+        "obtenu": "Ce n'est pas dangereux d'inverser, mais la crème de jour contient souvent un filtre solaire et une texture légère, et la",
+        "confiance": 0.987
+      },
+      {
+        "question": "what face wash for my skin",
+        "obtenu": "Une routine courte suffit : gel nettoyant, crème hydratante légère (ou baume après-rasage apaisant) et écran solaire. Aj",
+        "confiance": 0.988
+      },
+      {
+        "question": "how to remove makeup properly",
+        "obtenu": "Un maquillage gras ou mal retiré peut boucher les pores. Choisissez des produits « non comédogènes », démaquillez-vous c",
+        "confiance": 0.998
+      },
+      {
+        "question": "sunscreen indoors",
+        "obtenu": "Avant 6 mois, pas d'écran solaire : ombre et vêtements. Ensuite, choisissez un SPF 50+ spécial enfants, de préférence à ",
+        "confiance": 0.994
+      },
+      {
+        "question": "ecran solaire dangereux",
+        "obtenu": "Choisissez une texture fluide, gel ou « fluide invisible » non comédogène, idéalement matifiante ; les versions teintées",
+        "confiance": 0.991
+      },
+      {
+        "question": "non greasy sunscreen",
+        "obtenu": "Les deux protègent bien quand le SPF est élevé et qu'on en met assez. Le minéral (oxyde de zinc, dioxyde de titane) est ",
+        "confiance": 0.994
+      },
+      {
+        "question": "boutons sur le visage solution",
+        "obtenu": "Évitez le maquillage pendant l'effort, essuyez la sueur avec une serviette propre sans frotter, douchez-vous et nettoyez",
+        "confiance": 0.997
+      },
+      {
+        "question": "how to get rid of blackheads",
+        "obtenu": "Douche courte, puis crème à l'urée (10 à 25 %), à l'acide salicylique ou lactique sur peau encore humide, matin et soir ",
+        "confiance": 0.991
+      },
+      {
+        "question": "malassezia",
+        "obtenu": "Les boutons de chaleur viennent de la sueur bloquée sous la peau. Restez au frais, prenez des douches fraîches, portez d",
+        "confiance": 0.986
+      },
+      {
+        "question": "acne corps",
+        "obtenu": "Le tonique s'applique après le nettoyant pour retirer les derniers résidus, apporter de l'hydratation et préparer la pea",
+        "confiance": 0.99
+      },
+      {
+        "question": "remede maison bouton",
+        "obtenu": "Oui : le stress augmente certaines hormones qui stimulent le sébum et peuvent déclencher boutons, rougeurs ou poussées d",
+        "confiance": 0.989
+      },
+      {
+        "question": "dairy and acne",
+        "obtenu": "C'est une prolifération de levures dans les follicules : petits boutons tous identiques qui démangent, souvent sur le fr",
+        "confiance": 0.993
+      }
+    ]
+  },
+  "train, sans garde-fou": {
+    "faq_accuracy": 1.0,
+    "faq_n": 92,
+    "faq_answered": 92,
+    "precision_when_answering": 1.0,
+    "refusal_accuracy": 1.0,
+    "refusal_n": 8,
+    "mean_seconds": 0.336,
+    "max_seconds": 0.6,
+    "failures": []
+  },
+  "test, avec garde-fou (trigrammes >= 0.4)": {
+    "faq_accuracy": 0.376,
+    "faq_n": 117,
+    "faq_answered": 66,
+    "precision_when_answering": 0.667,
+    "refusal_accuracy": 1.0,
+    "refusal_n": 9,
+    "mean_seconds": 0.326,
+    "max_seconds": 0.629,
+    "failures": [
+      {
+        "question": "wach creme dyal nhar nst3mlha f lil",
+        "obtenu": "Je n'ai pas appris la réponse à cette question. Essayez le mode Directe, qui cherche dans tous les documents d'AjiparaAs",
+        "confiance": 0.99
+      },
+      {
+        "question": "au bout de combien de temps ca marche",
+        "obtenu": "Je n'ai pas appris la réponse à cette question. Essayez le mode Directe, qui cherche dans tous les documents d'AjiparaAs",
+        "confiance": 0.986
+      },
+      {
+        "question": "wach khassni creme dyal l3inin",
+        "obtenu": "Oui : les UVA traversent les nuages et les vitres et provoquent taches et vieillissement. Au Maroc, un SPF 50 chaque mat",
+        "confiance": 0.998
+      },
+      {
+        "question": "wach zit t3wed creme",
+        "obtenu": "Ce n'est pas dangereux d'inverser, mais la crème de jour contient souvent un filtre solaire et une texture légère, et la",
+        "confiance": 0.987
+      },
+      {
+        "question": "what face wash for my skin",
+        "obtenu": "Je n'ai pas appris la réponse à cette question. Essayez le mode Directe, qui cherche dans tous les documents d'AjiparaAs",
+        "confiance": 0.988
+      },
+      {
+        "question": "how to remove makeup properly",
+        "obtenu": "Je n'ai pas appris la réponse à cette question. Essayez le mode Directe, qui cherche dans tous les documents d'AjiparaAs",
+        "confiance": 0.998
+      },
+      {
+        "question": "sunscreen indoors",
+        "obtenu": "Avant 6 mois, pas d'écran solaire : ombre et vêtements. Ensuite, choisissez un SPF 50+ spécial enfants, de préférence à ",
+        "confiance": 0.994
+      },
+      {
+        "question": "wach ntsmer b ecran 50",
+        "obtenu": "Je n'ai pas appris la réponse à cette question. Essayez le mode Directe, qui cherche dans tous les documents d'AjiparaAs",
+        "confiance": 0.991
+      },
+      {
+        "question": "ecran solaire dangereux",
+        "obtenu": "Choisissez une texture fluide, gel ou « fluide invisible » non comédogène, idéalement matifiante ; les versions teintées",
+        "confiance": 0.991
+      },
+      {
+        "question": "non greasy sunscreen",
+        "obtenu": "Les deux protègent bien quand le SPF est élevé et qu'on en met assez. Le minéral (oxyde de zinc, dioxyde de titane) est ",
+        "confiance": 0.994
+      },
+      {
+        "question": "boutons sur le visage solution",
+        "obtenu": "Évitez le maquillage pendant l'effort, essuyez la sueur avec une serviette propre sans frotter, douchez-vous et nettoyez",
+        "confiance": 0.997
+      },
+      {
+        "question": "how to get rid of blackheads",
+        "obtenu": "Je n'ai pas appris la réponse à cette question. Essayez le mode Directe, qui cherche dans tous les documents d'AjiparaAs",
+        "confiance": 0.991
+      },
+      {
+        "question": "malassezia",
+        "obtenu": "Je n'ai pas appris la réponse à cette question. Essayez le mode Directe, qui cherche dans tous les documents d'AjiparaAs",
+        "confiance": 0.986
+      },
+      {
+        "question": "acne corps",
+        "obtenu": "Je n'ai pas appris la réponse à cette question. Essayez le mode Directe, qui cherche dans tous les documents d'AjiparaAs",
+        "confiance": 0.99
+      },
+      {
+        "question": "remede maison bouton",
+        "obtenu": "Je n'ai pas appris la réponse à cette question. Essayez le mode Directe, qui cherche dans tous les documents d'AjiparaAs",
+        "confiance": 0.989
+      }
+    ]
+  },
+  "train, avec garde-fou (trigrammes >= 0.4)": {
+    "faq_accuracy": 1.0,
+    "faq_n": 92,
+    "faq_answered": 92,
+    "precision_when_answering": 1.0,
+    "refusal_accuracy": 1.0,
+    "refusal_n": 8,
+    "mean_seconds": 0.302,
+    "max_seconds": 0.513,
+    "failures": []
+  },
+  "loss_history": [
+    6.7051,
+    4.7543,
+    3.1004,
+    1.8294,
+    0.834,
+    0.3335,
+    0.1547,
+    0.1018,
+    0.0687,
+    0.0494,
+    0.0415,
+    0.0317,
+    0.0256,
+    0.023,
+    0.0184,
+    0.018,
+    0.0139,
+    0.0115,
+    0.0097,
+    0.0101,
+    0.0088,
+    0.0089,
+    0.0069,
+    0.007,
+    0.0062,
+    0.0061,
+    0.0062,
+    0.0058,
+    0.0046,
+    0.0046,
+    0.0049,
+    0.0038,
+    0.0041,
+    0.0033,
+    0.0036,
+    0.0033,
+    0.0033,
+    0.0038,
+    0.003,
+    0.0031
+  ]
+}
