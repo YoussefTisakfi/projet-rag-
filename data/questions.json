@@ -1,0 +1,106 @@
+{
+  "_info": "Banque de questions d'AjiparaAssist : affichées dans l'interface (accueil, recherche de questions, questions similaires). Ajoutez librement vos questions dans le bon thème.",
+  "Actifs et soins": [
+    "À quelle concentration la vitamine C est-elle efficace ?",
+    "Comment conserver un sérum à la vitamine C ?",
+    "Peut-on mélanger vitamine C et niacinamide ?",
+    "À quoi sert le niacinamide ?",
+    "Comment débuter le rétinol sans irriter la peau ?",
+    "Quelle est la différence entre rétinol et rétinoïdes ?",
+    "À quoi sert l'acide hyaluronique ?",
+    "Faut-il appliquer l'acide hyaluronique sur peau humide ?",
+    "Qu'est-ce que l'acide azélaïque et pour quel problème l'utiliser ?",
+    "Quelle différence entre AHA et BHA ?",
+    "À quoi servent les céramides dans une crème ?",
+    "Dans quel ordre appliquer mes soins le matin ?",
+    "Quelle routine le soir pour une peau mixte ?",
+    "Combien de temps faut-il pour voir l'effet d'un sérum ?",
+    "Qu'est-ce que l'acide glycolique et comment l'utiliser ?",
+    "Le panthénol, c'est quoi et à quoi ça sert ?"
+  ],
+  "Problèmes de peau": [
+    "Comment se débarrasser des boutons ?",
+    "Quels actifs en vente libre contre l'acné ?",
+    "Comment atténuer les cicatrices d'acné ?",
+    "Comment réduire les points noirs ?",
+    "Quels ingrédients faut-il éviter sur une peau atopique ?",
+    "Comment soigner une peau très sèche qui tiraille ?",
+    "Qu'est-ce que la rosacée et comment la calmer ?",
+    "Qu'est-ce que le mélasma et comment le traiter ?",
+    "Combien de temps faut-il pour voir l'effet d'un soin anti-taches ?",
+    "Comment réduire les taches brunes sur le visage ?",
+    "Comment prévenir les vergetures ?",
+    "Qu'est-ce que le psoriasis ?",
+    "Comment calmer une peau irritée et rouge ?",
+    "Comment réduire les pores dilatés ?",
+    "Que faire contre les cernes et les poches ?",
+    "Comment lutter contre les rides et ridules ?",
+    "Quelle différence entre peau sèche et peau déshydratée ?",
+    "Pourquoi ma peau grasse brille-t-elle en fin de journée ?"
+  ],
+  "Protection solaire": [
+    "Quelle quantité de crème solaire faut-il appliquer sur le visage ?",
+    "Quelle différence entre SPF 30 et SPF 50 ?",
+    "Faut-il mettre de la crème solaire en hiver ?",
+    "Filtres minéraux ou chimiques : lesquels choisir ?",
+    "Toutes les combien de temps renouveler la crème solaire ?",
+    "Quelle protection solaire pour une peau grasse ?",
+    "Quelle protection solaire pour le mélasma ?",
+    "Que veulent dire UVA et UVB ?",
+    "Que faire après un coup de soleil ?"
+  ],
+  "Grossesse et bébé": [
+    "Peut-on utiliser du rétinol pendant la grossesse ?",
+    "Quels soins sont compatibles avec la grossesse ?",
+    "Comment traiter le masque de grossesse ?",
+    "Quelle crème contre les vergetures pendant la grossesse ?",
+    "Quels produits bébé avez-vous pour la peau sensible ?",
+    "Comment soigner l'érythème fessier de bébé ?",
+    "Quelle crème solaire pour un enfant ?"
+  ],
+  "Cheveux, corps, lèvres": [
+    "Quel shampooing pour des cheveux gras ?",
+    "Que faire contre la chute de cheveux ?",
+    "Quel soin pour des cheveux secs et abîmés ?",
+    "Quel soin pour des lèvres gercées ?",
+    "Quel lait pour le corps pour une peau très sèche ?",
+    "Quel soin contour des yeux avez-vous ?",
+    "Comment bien se démaquiller ?"
+  ],
+  "Catalogue ajipara.ma": [
+    "Quel est le prix du sérum Hyalu B5 de La Roche-Posay ?",
+    "Avez-vous un écran solaire en gel SPF50+ à fini mat ?",
+    "Le sérum Caudalie Vinoperfect est-il en stock ?",
+    "Quelle crème solaire SPF 50 pour peau grasse avez-vous en stock ?",
+    "Quels nettoyants avez-vous pour une peau sensible ?",
+    "Quels sérums à la vitamine C proposez-vous ?",
+    "Avez-vous des produits CeraVe ?",
+    "Quelle crème hydratante pour peau sèche à moins de 200 DH ?",
+    "Avez-vous un baume à lèvres réparateur ?",
+    "Quels produits contiennent du niacinamide ?"
+  ],
+  "Boutique": [
+    "Quels sont les frais de livraison à Casablanca ?",
+    "À partir de quel montant la livraison est-elle gratuite ?",
+    "Quel est le délai de livraison en dehors de Casablanca ?",
+    "Peut-on payer par carte bancaire sur ajipara.ma ?",
+    "Les produits vendus sont-ils authentiques ?",
+    "Comment passer une commande ?",
+    "Où se trouve la boutique physique ?"
+  ],
+  "Darija et English": [
+    "kifach nrteb routine dyali ?",
+    "chno n7et 3la wjhi ila kan fih l7bob ?",
+    "wach retinol mzyan l mra l7amla ?",
+    "ch7al taman dyal livraison l casa ?",
+    "chno a7ssan crème solaire l bachra dhniya ?",
+    "Which sunscreen is best for oily skin?",
+    "Can I use retinol while pregnant?",
+    "How do I get rid of dark spots?"
+  ],
+  "Hors corpus (test de refus)": [
+    "Qui a gagné la Coupe du monde de football 2022 ?",
+    "Quelle est la capitale de l'Australie ?",
+    "Comment réparer un moteur de voiture ?"
+  ]
+}

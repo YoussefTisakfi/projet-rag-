@@ -1,0 +1,66 @@
+{
+  "config": {
+    "llm": "ollama",
+    "embedding_model": "intfloat/multilingual-e5-base",
+    "chunk_size": 800,
+    "chunk_overlap": 120,
+    "k": 5
+  },
+  "metrics": {
+    "retrieval_hit@5": 1.0,
+    "citation_rate": 1.0,
+    "citation_precision": 1.0,
+    "keyword_recall": 1.0,
+    "refusal_ok": 1.0,
+    "latency_mean_s": 39.33
+  },
+  "rows": [
+    {
+      "question": "Quelles sont les étapes principales du RAG ?",
+      "answer": "Les étapes principales du RAG (Retrieval-Augmented Generation) sont :\n\n1. **Ingestion** [2] : les documents sont chargés et découpés en passages.\n2. **Vectorisation** [2] : chaque passage est converti en vecteur grâce à un modèle d'embedding.\n3. **Stockage** [2] : les vecteurs sont enregistrés dans une base vectorielle comme ChromaDB ou Qdrant.\n4. **Recherche** [2] : à chaque question, on récupère les passages dont les vecteurs sont les plus proches.\n5. **Génération** [2] : le LLM rédige une réponse à partir des passages et cite ses sources.\n\nCes étapes permettent au RAG de combiner un moteur de recherche et un grand modèle de langage pour générer des réponses précises et ancrées dans des documents réels.",
+      "cited": [
+        "exemple.md"
+      ],
+      "latency_s": 101.1,
+      "keyword_recall": 1.0,
+      "retrieval_hit": true,
+      "citation_rate": true,
+      "citation_precision": 1.0
+    },
+    {
+      "question": "Pourquoi le RAG limite-t-il les hallucinations ?",
+      "answer": "Le RAG limite les hallucinations car la réponse est ancrée dans des documents réels. Cela signifie que, au lieu de générer une réponse complètement nouvelle qui pourrait être fausse ou trompeuse, le modèle utilise des passages extraites de documents pour éclairer sa réponse.\n\n[1] [2][3]",
+      "cited": [
+        "exemple.md",
+        "exemple.md",
+        "exemple.md"
+      ],
+      "latency_s": 33.58,
+      "keyword_recall": 1.0,
+      "retrieval_hit": true,
+      "citation_rate": true,
+      "citation_precision": 1.0
+    },
+    {
+      "question": "Quelles bases vectorielles sont mentionnées ?",
+      "answer": "Le RAG utilise deux bases vectorielles : ChromaDB et Qdrant. [1][3]",
+      "cited": [
+        "exemple.md",
+        "exemple.md"
+      ],
+      "latency_s": 16.71,
+      "keyword_recall": 1.0,
+      "retrieval_hit": true,
+      "citation_rate": true,
+      "citation_precision": 1.0
+    },
+    {
+      "question": "Quel est le prix d'un billet d'avion Casablanca-Paris ?",
+      "answer": "Je ne peux pas répondre à cette question car les documents fournis ne contiennent pas cette information.",
+      "cited": [],
+      "latency_s": 5.93,
+      "keyword_recall": 1.0,
+      "refusal_ok": true
+    }
+  ]
+}

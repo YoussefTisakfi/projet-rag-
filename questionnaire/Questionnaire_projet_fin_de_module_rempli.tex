@@ -1,0 +1,447 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\IfFileExists{french.ldf}{\usepackage[french]{babel}}{\usepackage[english]{babel}}
+\usepackage[a4paper,margin=2cm,top=2.4cm,bottom=2.2cm]{geometry}
+\usepackage[table]{xcolor}
+\usepackage{amssymb}
+\usepackage{tabularx}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{lastpage}
+\usepackage{needspace}
+\newcolumntype{L}[1]{>{\bfseries\raggedright\arraybackslash}p{#1}}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,fit}
+\usepackage[most]{tcolorbox}
+\usepackage[colorlinks=true,urlcolor=blue!60!black,linkcolor=black]{hyperref}
+
+\definecolor{navy}{HTML}{1F3864}
+\definecolor{lightnavy}{HTML}{E8EDF6}
+
+% babel-french : pas d'espace ajoutee automatiquement devant « : » (qwen2.5:7b, http://...)
+\ifdefined\frenchsetup\frenchsetup{AutoSpacePunctuation=false}\else
+  \ifdefined\frenchbsetup\frenchbsetup{AutoSpacePunctuation=false}\fi\fi
+
+% Colonne de tableau alignee a gauche (evite les grands blancs du texte justifie)
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\renewcommand{\arraystretch}{1.25}
+
+% ---------- En-tete et pied de page ----------
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\small\textcolor{navy}{Questionnaire de fin de module}}
+\rhead{\small\textcolor{navy}{Développement et déploiement d'applications intelligentes}}
+\cfoot{\small Page \thepage\ sur \pageref{LastPage}}
+\renewcommand{\headrulewidth}{0.4pt}
+
+% ---------- Titres de section ----------
+\newcommand{\partie}[2]{%
+  \Needspace{5cm}
+  \vspace{8pt}
+  \begin{tcolorbox}[colback=navy,colframe=navy,coltext=white,arc=2pt,boxrule=0pt,
+      left=6pt,right=6pt,top=3pt,bottom=3pt,before skip=6pt,after skip=6pt]
+    \textbf{\large Partie #1 : #2}
+  \end{tcolorbox}%
+}
+
+% ---------- Zone de reponse remplie : titre, consigne, contenu ----------
+% \zone{Titre}{Consigne}{Contenu} : la boite s'adapte a la longueur du texte
+\newcommand{\zone}[3]{%
+  \begin{tcolorbox}[enhanced,colback=white,colframe=navy!70,boxrule=0.6pt,arc=2pt,
+      title={\textbf{#1}\hfill{\footnotesize\itshape #2}},
+      fonttitle=\small,coltitle=navy,colbacktitle=lightnavy,
+      before skip=4pt,after skip=8pt,fontupper=\small]
+  #3
+  \end{tcolorbox}\par
+}
+
+% ---------- Champ sur une ligne ----------
+\newcommand{\champ}[2]{\noindent\textbf{#1} : #2\par\vspace{2pt}}
+
+% ---------- Cases a cocher ----------
+\newcommand{\case}{$\square$\,}
+\newcommand{\coche}{$\boxtimes$\,}
+
+% ---------- Informations a completer par le groupe ----------
+\newcommand{\afaire}[1]{\textcolor{red!70!black}{\textbf{[à compléter : #1]}}}
+
+\begin{document}
+
+% =====================================================
+%                    PAGE DE TITRE
+% =====================================================
+\begin{center}
+  {\Large\bfseries\color{navy} Questionnaire de fin de module}\\[4pt]
+  {\large Développement et déploiement d'applications intelligentes}\\[2pt]
+  {\normalsize Projet de fin de module}
+\end{center}
+
+\vspace{2pt}
+\begin{tcolorbox}[colback=lightnavy,colframe=navy!50,boxrule=0.4pt,arc=2pt,left=6pt,right=6pt]
+\textbf{Consignes de remplissage}
+\begin{itemize}[leftmargin=14pt,itemsep=1pt,topsep=2pt]
+  \item Un seul questionnaire par groupe, à remettre avant votre créneau de présentation (15 minutes).
+  \item Répondez de façon précise et concise. Les informations doivent être cohérentes avec votre dépôt GitHub, votre rapport et votre présentation.
+  \item Pour les parties «~recopier~», reprenez le texte tel qu'il figure dans votre rapport, sans le reformuler.
+  \item Tous les liens doivent être \textbf{publics} (accès «~Toute personne disposant du lien~») et testés en navigation privée avant la remise.
+\end{itemize}
+\end{tcolorbox}
+
+\partie{0}{Identification du projet}
+
+\champ{Titre du projet}{AjiparaAssist : agent de recherche documentaire (RAG) sur la documentation dermo-cosmétique d'ajipara.ma}
+\champ{Nom du groupe}{Binôme TISAKFI -- HAIDA (sujet n°1 « Agent de recherche documentaire »)}
+\champ{Membre 1 (nom, prénom, matricule)}{TISAKFI Youssef, \afaire{matricule}}
+\champ{Membre 2 (nom, prénom, matricule)}{HAIDA Mohamed Amine, \afaire{matricule}}
+\champ{Membre 3 (nom, prénom, matricule)}{--- (binôme)}
+\champ{Membre 4 (nom, prénom, matricule)}{--- (binôme)}
+\champ{Encadrant(e)}{\afaire{nom de l'encadrant(e)}}
+\champ{Date de remise}{\afaire{date}}
+\champ{Créneau de présentation (date et heure)}{\afaire{date et heure}}
+
+\vspace{4pt}
+\textbf{Domaine d'application} (cocher) :\par
+\begin{tabularx}{\linewidth}{@{}p{0.28\linewidth}p{0.36\linewidth}Y@{}}
+\case Vision par ordinateur & \coche Traitement du langage naturel & \case Données tabulaires \\
+\case Séries temporelles & \case Audio / parole & \coche IA générative / agents \\
+\multicolumn{3}{@{}l}{\coche Autre : recherche d'information (RAG) appliquée à la dermo-cosmétique} \\
+\end{tabularx}
+
+% =====================================================
+\clearpage
+\partie{1}{Cahier des charges}
+
+\textit{Recopiez le cahier des charges tel que défini au début du projet. Indiquez ensuite les écarts éventuels.}
+
+\zone{1.1 Cahier des charges (à recopier)}{objectifs, fonctionnalités attendues, contraintes, livrables}{%
+\textbf{Sujet n°1 de la liste « Projets agents IA » : Agent de recherche documentaire} (catégorie Connaissance et RAG).
+
+\textbf{Objectif.} Interroger en langage naturel un corpus de documents hétérogènes (PDF, articles web, pages internes) et obtenir des \textbf{réponses sourcées}, des \textbf{résumés} de sources et des \textbf{références précises} (fichier, page), sans invention.
+
+\textbf{Fonctionnalités attendues.}
+\begin{itemize}[leftmargin=14pt,itemsep=0pt,topsep=2pt]
+  \item Chercher dans des PDF, des articles web et des bases internes.
+  \item Résumer une source.
+  \item Répondre avec des références numérotées [1][2] (document, page, extrait).
+  \item Refuser de répondre quand les documents ne contiennent pas l'information.
+  \item Ajouter des fichiers ou des URL au corpus depuis l'interface.
+\end{itemize}
+
+\textbf{Technologies du sujet.} LLM, RAG, LangChain, base vectorielle.
+
+\textbf{Points clés évalués.} Qualité du découpage, choix de l'embedding, pertinence des citations.
+
+\textbf{Contraintes.} Exécution sur un portable sans GPU (i5-8350U, 16 Go de RAM) avec un LLM local et gratuit (Ollama) ; questions en français, anglais et darija ; aucune donnée personnelle dans le corpus.
+
+\textbf{Livrables.} Dépôt GitHub (code source, \texttt{README}, \texttt{requirements.txt}, description du corpus), interface Streamlit, script d'évaluation, tests unitaires, rapport, présentation, vidéos de démonstration.
+}
+
+\zone{1.2 Écarts avec la version finale}{fonctionnalités ajoutées, modifiées ou abandonnées, et pourquoi}{%
+\textbf{Ajoutées :} cas d'application réel AjiparaAssist (notre PFA) au lieu du seul corpus de cours ; recherche hybride BM25 + vecteurs fusionnés par RRF (les embeddings ratent les termes exacts : « Hyalu B5 », « SPF50+ », prix) ; re-ranking par cross-encoder ; mode Approfondie (agent ReAct LangGraph) ; banque de 85 questions et « questions similaires » dans l'interface ; résumés mis en cache ; repli automatique sur \texttt{llama3.2} si la RAM manque ; option Claude par API.
+
+\textbf{Modifiées :} LLM par défaut \texttt{llama3.2} $\rightarrow$ \texttt{qwen2.5:7b}, car le mode agent de \texttt{llama3.2} se contredisait ; top-5 $\rightarrow$ 12 candidats re-classés, 4 gardés (citations exactes 69\,\% $\rightarrow$ 85\,\%, temps 98\,s $\rightarrow$ 67\,s).
+
+\textbf{Reportées :} métriques RAGAS, connecteurs Confluence/Notion/SharePoint, mémoire de conversation. Le catalogue est limité à 340 produits sur les 13\,504 de la boutique, pour garder une indexation raisonnable sur CPU.
+}
+
+% =====================================================
+\partie{2}{Problématique}
+
+\zone{2.1 Problématique (à recopier)}{formulée sous forme de question}{%
+Comment permettre à un client ou à un conseiller d'ajipara.ma d'obtenir, en langage naturel (français, anglais ou darija), une réponse fiable et \textbf{sourcée} à partir d'une documentation éparpillée dans plusieurs formats (guide PDF, FAQ, page boutique, catalogue, articles web), sans que le modèle n'invente, et sur un simple portable sans GPU ?
+}
+
+\zone{2.2 Justification et intérêt}{à qui s'adresse la solution ? quel problème concret résout-elle ?}{%
+\textbf{Pour qui :} l'équipe de conseil de la parapharmacie en ligne ajipara.ma (Riad Mghila) et, à terme, ses clients via l'assistant AjiparaAssist.
+
+\textbf{Problème concret :} aujourd'hui, pour une question comme « rétinol et grossesse ? » ou « livraison à Fès ? », le conseiller cherche à la main dans un guide PDF, une FAQ, la page boutique et un catalogue de plus de 13\,000 produits. Un chatbot génératif seul répondrait vite mais pourrait inventer, ce qui est inacceptable pour du conseil dermo-cosmétique.
+
+\textbf{Apport :} une réponse en quelques dizaines de secondes, avec le document, la page et l'extrait cités, un refus explicite hors corpus et un renvoi vers le pharmacien ou le médecin pour toute question médicale. Le moteur devient la brique « conseil sourcé » du PFA.
+}
+
+% =====================================================
+\partie{3}{Schéma synoptique}
+
+\textit{Insérez le schéma synoptique global de votre solution (dessin à la main, image insérée ou figure \LaTeX/TikZ). Il doit faire apparaître le trajet de la donnée, de la source jusqu'à l'utilisateur final.}
+
+\zone{3.1 Schéma synoptique}{blocs, flèches orientées et nom des technologies}{%
+\centering
+\begin{tikzpicture}[
+    font=\scriptsize,scale=0.95,transform shape,
+    blk/.style={draw=navy,thick,rounded corners=2pt,fill=lightnavy,align=center,
+                text width=2.85cm,minimum height=1.25cm},
+    usr/.style={blk,fill=white},
+    arr/.style={-{Stealth[length=2.2mm]},thick,navy},
+    lab/.style={font=\scriptsize\itshape,text=navy!80}
+  ]
+  % --- Ligne 1 : indexation (une fois) ---
+  \node[blk] (src) at (0,0)     {\textbf{1. Sources}\\PDF, Markdown, HTML,\\83 URL Wikipédia};
+  \node[blk] (ing) at (3.75,0)  {\textbf{2. Ingestion}\\PyMuPDF, trafilatura\\découpage 800 / 120};
+  \node[blk] (emb) at (7.5,0)   {\textbf{3. Embeddings}\\multilingual-e5-base\\(sentence-transformers)};
+  \node[blk] (db)  at (11.25,0) {\textbf{3. Index}\\ChromaDB (1\,543\\passages) + BM25};
+  \draw[arr] (src) -- (ing);
+  \draw[arr] (ing) -- (emb);
+  \draw[arr] (emb) -- (db);
+
+  % --- Ligne 2 : a chaque question ---
+  \node[usr] (ui)  at (0,-2.9)     {\textbf{6. Utilisateur}\\interface Streamlit\\(question FR/EN/darija)};
+  \node[blk] (hyb) at (3.75,-2.9)  {\textbf{4. Recherche hybride}\\12 vecteurs + 12 BM25\\fusion RRF};
+  \node[blk] (rr)  at (7.5,-2.9)   {\textbf{4. Re-ranking}\\cross-encoder mMiniLM\\4 passages gardés};
+  \node[blk] (llm) at (11.25,-2.9) {\textbf{5. LLM}\\Ollama qwen2.5:7b\\(ou Claude par API)};
+  \draw[arr] (ui) -- (hyb);
+  \draw[arr] (db.south) -- ++(0,-0.45) -| (hyb.north);
+  \draw[arr] (hyb) -- (rr);
+  \draw[arr] (rr) -- (llm);
+  \draw[arr] (llm.south) -- ++(0,-0.5) -| (ui.south);
+  \node[lab,fill=white,inner sep=1pt] at (7.5,-4.03) {réponse en streaming + citations [1][2]};
+
+  % --- Ligne 3 : agent et evaluation ---
+  \node[blk,text width=5.2cm] (ag) at (9.4,-5.35) {\textbf{Mode Approfondie : agent ReAct (LangGraph)}\\outils search\_documents, list\_documents, summarize\_document};
+  \node[blk,text width=4.6cm] (ev) at (2.6,-5.35) {\textbf{Évaluation} (eval/evaluate.py)\\hit@k, citations, refus hors corpus};
+  \draw[{Stealth[length=2.2mm]}-{Stealth[length=2.2mm]},thick,navy,dashed] (ag.north -| llm.south) -- (11.25,-4.03) node[pos=0.5,right,lab]{appelle};
+  \draw[arr,dashed] (ev.north) -- (2.6,-4.03) node[pos=0.5,right,lab]{mesure};
+
+  % --- Environnement de deploiement ---
+  \node[draw=navy!60,dashed,rounded corners,inner sep=7pt,fit=(src)(db)(ui)(llm)(ag)(ev)] (env) {};
+  \node[lab,anchor=north] at (env.south) {Environnement : poste local Windows, CPU sans GPU, \texttt{lancer\_ajiparaassist.bat} $\rightarrow$ http://localhost:8501};
+\end{tikzpicture}
+}
+
+\textbf{3.2 Contenu du schéma} (cocher ce qui est représenté) :\\
+\coche Source(s) de données \quad
+\coche Prétraitement / nettoyage \quad
+\case Entraînement du modèle \quad
+\coche Évaluation \quad
+\coche Modèle déployé \quad
+\coche API / back-end \quad
+\coche Interface utilisateur \quad
+\coche Environnement de déploiement (conteneur, cloud, etc.)
+
+\textit{\footnotesize Pas d'entraînement : approche RAG, les modèles pré-entraînés (E5, cross-encoder, qwen2.5) sont utilisés tels quels.}
+
+\vspace{6pt}
+\textbf{3.3 Légende des blocs}
+
+{\small
+\begin{tabularx}{\linewidth}{|>{\centering\arraybackslash}p{0.7cm}|>{\raggedright\arraybackslash}p{2.9cm}|Y|Y|}
+\hline
+\rowcolor{lightnavy}
+\textbf{N°} & \textbf{Nom du bloc} & \textbf{Rôle} & \textbf{Technologie / outil} \\ \hline
+1 & Sources & Documents du corpus AjiparaAssist et liens web & PDF, Markdown, HTML, \texttt{data/sources\_web.txt} \\ \hline
+2 & Ingestion et découpage & Chargement page par page, nettoyage HTML, passages de 800 caractères (chevauchement 120), ids stables & PyMuPDF, trafilatura, LangChain text splitters (\texttt{loaders.py}, \texttt{chunking.py}) \\ \hline
+3 & Embeddings et index & Vectoriser les passages et les stocker ; index mots-clés en parallèle & \texttt{intfloat/\allowbreak multilingual-\allowbreak e5-base}, ChromaDB, rank-bm25 \\ \hline
+4 & Recherche hybride et re-ranking & Trouver les 4 passages les plus pertinents pour la question & RRF (\texttt{hybrid.py}), cross-encoder \texttt{mmarco-mMiniLMv2} \\ \hline
+5 & LLM et agent & Rédiger la réponse citée, ou chercher/résumer en plusieurs étapes & Ollama \texttt{qwen2.5:7b} (repli \texttt{llama3.2}) ou Claude, LangGraph (\texttt{rag.py}, \texttt{agent.py}) \\ \hline
+6 & Interface & Poser la question, voir la réponse, les références, résumer ou ajouter des documents & Streamlit (\texttt{app.py}) \\ \hline
+\end{tabularx}
+}
+
+% =====================================================
+\partie{4}{Description du jeu de données (dataset)}
+
+{\small
+\begin{tabularx}{\linewidth}{|L{5.2cm}|Y|}
+\hline
+Nom du dataset & Corpus AjiparaAssist (\texttt{data/ajipara/}) + articles web (\texttt{data/sources\_web.txt}) \\ \hline
+Source (URL ou producteur) & Données du PFA AjiparaAssist : FAQ et catalogue de la parapharmacie \url{https://ajipara.ma} (Riad Mghila), construits par \texttt{scripts/build\_corpus\_ajipara.py} ; articles de \url{https://fr.wikipedia.org} \\ \hline
+Licence et droits d'usage & Données ajipara.ma : usage interne et pédagogique, dans le cadre du PFA ; Wikipédia : CC BY-SA 4.0 \\ \hline
+Type de données & Texte non structuré : PDF, Markdown, HTML, pages web \\ \hline
+Nombre d'échantillons & 13 documents + 83 articles web, soit 1\,543 passages indexés ; 340 fiches produits, 117 questions de FAQ \\ \hline
+Nombre de variables (features) & Pas de features tabulaires : chaque passage = texte + métadonnées (source, page) ; vecteur d'embedding de 768 dimensions \\ \hline
+Variable cible et classes & Aucune (RAG, pas d'apprentissage supervisé). Pour l'évaluation : 23 questions avec documents et mots-clés attendus, dont 2 hors corpus (réponse attendue : refus) \\ \hline
+Répartition entraînement / validation / test & Sans objet (aucun entraînement) ; jeu de test : 23 questions (\texttt{eval/questions\_ajipara.json}) ; 14 questions sur le corpus de cours \\ \hline
+Taille sur disque & 324 Ko (corpus) ; 20 Mo (index ChromaDB) \\ \hline
+Données personnelles ou sensibles ? & \coche Non \quad \case Oui, précisez : \newline {\footnotesize questions clients reformulées, sans nom ni numéro ; conseils de santé généraux} \\ \hline
+\end{tabularx}
+}
+
+\vspace{6pt}
+\zone{4.1 Description du contenu}{nature des données, période, unités, exemple d'un échantillon}{%
+\texttt{guide\_actifs\_dermo.pdf} (9 pages : vitamine C, niacinamide, acide hyaluronique, rétinol, SPF, acné, peau atopique, taches, grossesse) ; \texttt{faq\_conseils\_dermo.md} (117 questions clients avec formulations FR, EN et darija) ; \texttt{politique\_boutique\_ajipara.html} (livraison, paiement, authenticité, commandes) ; 10 fichiers \texttt{catalogue\_*.md} (340 produits : marque, prix en DH, stock, ingrédients) ; 83 articles Wikipédia (problèmes de peau, actifs, filtres solaires, argan, ghassoul\dots), limités à 8\,000 caractères chacun.
+
+\textbf{Exemple :} « \textit{Combien de temps avant de voir des résultats ?} Un sérum, un anti-taches ou un anti-âge demande au moins 4 semaines d'utilisation régulière\dots{} Autres formulations : \textit{imta ghadi yban natija} ; \textit{how long does skincare take to work}. »
+}
+
+\zone{4.2 Prétraitement appliqué}{nettoyage, valeurs manquantes, normalisation, augmentation, encodage}{%
+Extraction du texte page par page (PDF) ou diapositive par diapositive (PowerPoint) ; nettoyage des pages HTML et web (menus, publicités) par trafilatura ; découpage récursif en passages de 800 caractères avec 120 de chevauchement ; identifiant stable par passage (hachage) pour ne pas indexer deux fois ; métadonnées source et page conservées pour les citations ; préfixes « passage: » / « query: » exigés par E5 ; vectorisation normalisée ; index BM25 construit sur les mêmes passages.
+}
+
+\zone{4.3 Qualité, biais et limites du dataset}{déséquilibre des classes, représentativité, erreurs d'étiquetage}{%
+Catalogue partiel (340 produits sur 13\,504) : une question sur un produit absent reçoit un refus. Les articles Wikipédia sont généralistes et parfois en contradiction avec les conseils de la boutique. La darija est présente surtout dans les formulations de la FAQ, peu dans les autres documents. Les conseils sont d'ordre cosmétique et doivent être validés par la pharmacienne. Le jeu d'évaluation (23 questions) est petit et rédigé par nous-mêmes.
+}
+
+% =====================================================
+\partie{5}{Ce que réalise l'application}
+
+\zone{5.1 Résumé de l'application}{8 à 10 lignes : entrée, traitement, sortie, utilisateur visé}{%
+AjiparaAssist est une application Streamlit qui répond en langage naturel aux questions sur la dermo-cosmétique et sur la boutique ajipara.ma.
+\textbf{Entrée :} une question en français, anglais ou darija (par exemple « Peut-on utiliser du rétinol pendant la grossesse ? »), et, en option, de nouveaux fichiers ou URL à ajouter au corpus.
+\textbf{Traitement :} la question est cherchée à la fois par le sens (embeddings E5) et par les mots exacts (BM25) ; les deux classements sont fusionnés (RRF), re-classés par un cross-encoder, puis les 4 meilleurs passages sont donnés au LLM local (qwen2.5:7b) avec la consigne de citer ses sources et de refuser s'il ne trouve pas.
+\textbf{Sortie :} une réponse affichée au fil de l'eau, avec des citations [1][2] et, pour chacune, le document, la page, le score et l'extrait. Le mode Approfondie confie la question à un agent qui cherche plusieurs fois, compare et résume, et affiche sa démarche.
+\textbf{Utilisateur visé :} les conseillers d'ajipara.ma, puis les clients via l'assistant du PFA.
+}
+
+\textbf{5.2 Fiche technique}
+
+{\small
+\begin{tabularx}{\linewidth}{|L{5.2cm}|Y|}
+\hline
+Modèle(s) utilisé(s) & Embeddings \texttt{intfloat/multilingual-e5-base} ; re-ranking \texttt{cross-encoder/\allowbreak mmarco-mMiniLMv2-L12-H384-v1} ; LLM \texttt{qwen2.5:7b} via Ollama (repli \texttt{llama3.2}, option Claude par API) \\ \hline
+Bibliothèques et frameworks & LangChain, LangGraph, ChromaDB, sentence-transformers, rank-bm25, PyMuPDF, trafilatura, python-pptx, Streamlit, pytest \\ \hline
+Langage(s) de programmation & Python 3.11 \\ \hline
+Métrique(s) d'évaluation & retrieval hit@k, taux de citation, précision des citations, rappel de mots-clés, refus hors corpus, temps moyen (\texttt{eval/evaluate.py}) \\ \hline
+Résultats obtenus (valeurs chiffrées) & Corpus de cours (14 questions, llama3.2, CPU) : bon document 92\,\% (hit@4), réponses citées 100\,\%, citations exactes 85\,\% (69\,\% avant optimisation), refus hors corpus 100\,\%, 67\,s par question (98\,s avant). Corpus AjiparaAssist : bon document dans le top 4 pour 16/17 questions avec BM25 seul. 15 tests unitaires passent. \\ \hline
+Mode de déploiement & Application locale : Streamlit (\texttt{http://localhost:8501}) + serveur Ollama, lancée par \texttt{lancer\_ajiparaassist.bat} ou la tâche VS Code « Démarrer le projet » \\ \hline
+Environnement requis (OS, RAM, GPU) & Windows 10/11 (ou Linux/macOS), 16 Go de RAM dont $\approx$\,5 Go libres pour qwen2.5:7b, pas de GPU, $\approx$\,7 Go de disque (modèles) \\ \hline
+\end{tabularx}
+}
+
+\vspace{6pt}
+\zone{5.3 Fonctionnalités démontrables}{liste de ce qui sera montré pendant la présentation}{%
+\begin{itemize}[leftmargin=14pt,itemsep=0pt,topsep=0pt]
+  \item Quatre questions, quatre sources : « rétinol pendant la grossesse ? » $\rightarrow$ \texttt{guide\_actifs\_dermo.pdf} p.\,4 ; « prix du sérum Hyalu B5 ? » $\rightarrow$ catalogue ; « frais de livraison à Casablanca ? » $\rightarrow$ page boutique ; « kifach nrteb routine dyali ? » (darija) $\rightarrow$ FAQ.
+  \item Question hors corpus (« Qui a gagné la Coupe du monde 2022 ? ») : refus explicite.
+  \item Références cliquables : document, page, score, extrait.
+  \item Mode Approfondie : l'agent compare deux documents et affiche les outils appelés.
+  \item Résumé d'un document, ajout d'une URL ou d'un fichier au corpus, filtre par document.
+  \item Lancement de l'évaluation et lecture des métriques.
+\end{itemize}
+}
+
+% =====================================================
+\partie{6}{Liens à remettre}
+
+\textit{Chaque lien doit être complet (commençant par \texttt{https://}) et accessible sans connexion.}
+
+\begin{tabularx}{\linewidth}{|L{4.4cm}|Y|}
+\hline
+Lien du dépôt GitHub & \afaire{lien \texttt{https://github.com/...}} \\[10pt] \hline
+Branche ou tag à évaluer & \texttt{main} \\[4pt] \hline
+Lien Drive public des vidéos & \afaire{lien Drive} \\[10pt] \hline
+Lien Drive Démo de l'application & \afaire{lien Drive} \\[10pt] \hline
+\end{tabularx}
+
+\vspace{6pt}
+\textbf{Autres liens} (à reporter aussi dans le planning de présentation) :
+
+\begin{tabularx}{\linewidth}{|L{4.4cm}|Y|}
+\hline
+Lien Drive des exécutables & \afaire{lien Drive} \\[6pt] \hline
+Lien d'installation de l'application & \afaire{lien (README du dépôt, section Installation)} \\[6pt] \hline
+Lien du rapport & \afaire{lien} \\[6pt] \hline
+Lien de la présentation & \afaire{lien} \\[6pt] \hline
+\end{tabularx}
+
+\vspace{6pt}
+\textbf{Liste de vérification avant remise} :
+\begin{itemize}[leftmargin=14pt,itemsep=1pt,topsep=2pt,label=$\square$]
+  \item Tous les liens s'ouvrent en navigation privée, sans demande d'autorisation.
+  \item Le dépôt GitHub contient un \texttt{README} avec les étapes d'installation et d'exécution.
+  \item Le dépôt GitHub contient le code source, le fichier des dépendances et la description du dataset (ou le lien pour l'obtenir).
+  \item Les vidéos sont lisibles, avec un son audible, et montrent l'application en fonctionnement.
+  \item Le dossier de démonstration permet de lancer l'application sans modifier le code.
+\end{itemize}
+
+% =====================================================
+\partie{7}{Bilan de l'expérience}
+
+\textbf{7.1 Atteinte des objectifs}
+
+{\small
+\begin{tabularx}{\linewidth}{|X|c|c|c|}
+\hline
+\rowcolor{lightnavy}
+\textbf{Objectif ou fonctionnalité du cahier des charges} & \textbf{Atteint} & \textbf{Partiel} & \textbf{Non atteint} \\ \hline
+Chercher dans des PDF, articles web et bases internes & $\boxtimes$ & $\square$ & $\square$ \\ \hline
+Répondre avec des références précises (document, page, extrait) & $\boxtimes$ & $\square$ & $\square$ \\ \hline
+Résumer une source (map-reduce pour les longs documents) & $\boxtimes$ & $\square$ & $\square$ \\ \hline
+Refuser hors corpus (100\,\% des questions hors corpus) & $\boxtimes$ & $\square$ & $\square$ \\ \hline
+Agent à outils utilisable sur CPU (correct, mais 2 à 8 min) & $\square$ & $\boxtimes$ & $\square$ \\ \hline
+Évaluation complète (RAGAS, comparaison de 3 découpages et 3 embeddings) & $\square$ & $\boxtimes$ & $\square$ \\ \hline
+\end{tabularx}
+}
+
+\vspace{8pt}
+\Needspace{4cm}
+\textbf{7.2 Répartition du travail}
+
+\begin{tabularx}{\linewidth}{|p{4.5cm}|X|c|}
+\hline
+\rowcolor{lightnavy}
+\textbf{Membre} & \textbf{Tâches réalisées} & \textbf{Part (\%)} \\ \hline
+\rule{0pt}{2.2em}TISAKFI Youssef & \afaire{tâches} & \afaire{\%} \\ \hline
+\rule{0pt}{2.2em}HAIDA Mohamed Amine & \afaire{tâches} & \afaire{\%} \\ \hline
+\end{tabularx}
+
+\vspace{8pt}
+\zone{7.3 Difficultés rencontrées et solutions}{techniques, organisationnelles, données}{%
+\begin{itemize}[leftmargin=14pt,itemsep=0pt,topsep=0pt]
+  \item \textbf{Lenteur sur CPU} (98\,s par question au départ) : top-4 avec re-ranking, réglages Ollama (\texttt{num\_ctx} 3072, threads = cœurs physiques, \texttt{keep\_alive}), modèles préchargés une fois, réponse en streaming dans un thread de fond $\rightarrow$ 67\,s.
+  \item \textbf{Citations oubliées} par le petit modèle : prompt avec un exemple de format et rattachement automatique aux passages, signalé dans l'interface (taux de citation 83\,\% $\rightarrow$ 100\,\%).
+  \item \textbf{Termes exacts non retrouvés} par les embeddings (noms de produits, « SPF50+ », prix) : recherche hybride BM25 + vecteurs avec fusion RRF.
+  \item \textbf{Agent incohérent avec llama3.2} : passage à qwen2.5:7b, avec repli automatique si la RAM manque.
+  \item \textbf{Données :} transformer les données brutes du PFA en un corpus propre et sans données personnelles (script \texttt{build\_corpus\_ajipara.py}).
+\end{itemize}
+}
+
+\zone{7.4 Ce qui a bien fonctionné}{choix techniques, méthode de travail, outils}{%
+La recherche hybride (BM25 seul trouve déjà le bon document pour 16/17 questions, les vecteurs couvrent les reformulations) ; le script d'évaluation, qui a permis de mesurer chaque optimisation au lieu de juger « à l'œil » ; les tests unitaires hors ligne (15) ; le fournisseur de LLM interchangeable (Ollama ou Claude) par une seule variable \texttt{LLM\_PROVIDER} ; le cache des résumés pour des démos instantanées.
+}
+
+\zone{7.5 Compétences acquises}{techniques et transversales}{%
+\textbf{Techniques :} chaîne RAG complète (chargement, découpage, embeddings, base vectorielle, génération citée), recherche hybride et re-ranking, agents à outils avec LangGraph, LLM locaux avec Ollama et leur optimisation sur CPU, évaluation d'un système RAG, interface Streamlit.
+\textbf{Transversales :} cadrer un besoin réel (le PFA), mesurer avant d'optimiser, documenter (README), présenter des compromis chiffrés (qualité contre temps de réponse).
+}
+
+\zone{7.6 Limites de la solution et pistes d'amélioration}{ce que vous feriez avec plus de temps}{%
+\textbf{Limites :} 30\,s à 1\,min par question en mode Directe et 2 à 8\,min en mode agent sur CPU ; catalogue limité à 340 produits ; pas de mémoire de conversation ; conseils à faire valider par la pharmacienne.
+\textbf{Pistes :} métriques RAGAS (fidélité, pertinence) ; comparaison de 3 tailles de découpage et de 3 embeddings (e5-base, bge-m3, MiniLM) ; reformulation des questions de suivi ; indexation du catalogue complet ; déploiement sur un serveur avec GPU ou via l'API Claude ; intégration dans l'assistant AjiparaAssist sur ajipara.ma.
+}
+
+\zone{7.7 Ce que vous feriez différemment}{si vous recommenciez le projet}{%
+Construire le jeu d'évaluation AjiparaAssist dès le premier jour et mesurer chaque changement dessus ; mettre en place la recherche hybride dès le départ plutôt que le vectoriel seul ; choisir plus tôt un LLM capable d'utiliser des outils (qwen2.5:7b) ; versionner le projet sur GitHub dès la première séance.
+}
+
+\Needspace{5cm}
+\textbf{7.8 Auto-évaluation} (entourer ou cocher, de 1 = très faible à 5 = excellent) : \afaire{à cocher par le groupe}
+
+\begin{tabularx}{\linewidth}{|X|c|c|c|c|c|}
+\hline
+\rowcolor{lightnavy}
+\textbf{Critère} & \textbf{1} & \textbf{2} & \textbf{3} & \textbf{4} & \textbf{5} \\ \hline
+Qualité technique du projet & $\square$ & $\square$ & $\square$ & $\square$ & $\square$ \\ \hline
+Qualité des données et de l'évaluation & $\square$ & $\square$ & $\square$ & $\square$ & $\square$ \\ \hline
+Travail d'équipe & $\square$ & $\square$ & $\square$ & $\square$ & $\square$ \\ \hline
+Respect des délais & $\square$ & $\square$ & $\square$ & $\square$ & $\square$ \\ \hline
+Satisfaction globale & $\square$ & $\square$ & $\square$ & $\square$ & $\square$ \\ \hline
+\end{tabularx}
+
+\vspace{8pt}
+\zone{7.9 Commentaires libres}{sur le module, le projet ou l'encadrement}{%
+\afaire{commentaire libre (facultatif)}
+}
+
+% =====================================================
+\partie{8}{Déclaration}
+
+\textbf{Sources et outils d'IA générative utilisés} (le cas échéant, préciser pour quelles tâches) :
+
+\zone{8.1 Déclaration d'usage}{outils, tâches concernées, vérification effectuée}{%
+\textbf{Outils :} Claude (Anthropic), via Claude Code, comme assistant de programmation et de rédaction. \textbf{Tâches :} aide à l'écriture et au débogage du code, mise en forme du README et des documents. \textbf{Vérification :} code relu et testé (15 tests unitaires), chaque optimisation mesurée avec \texttt{eval/evaluate.py}, réponses de l'application contrôlées sur les documents sources. \textbf{Sources :} documentation de LangChain, LangGraph, ChromaDB, Ollama et Hugging Face ; articles Wikipédia du corpus. \afaire{vérifier et ajuster}
+}
+
+\case Nous certifions que les informations de ce questionnaire sont exactes et que le travail présenté est celui de notre groupe.
+
+\vspace{14pt}
+\noindent\textbf{Date :} \makebox[2.6cm]{\dotfill}\hfill
+\textbf{Nom du représentant :} \makebox[3.6cm]{\dotfill}\hfill
+\textbf{Signature :} \makebox[2.6cm]{\dotfill}
+
+\end{document}

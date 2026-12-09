@@ -1,0 +1,57 @@
+# Lancement en une commande, sur une machine vierge (Docker requis) :
+#     docker compose up --build
+# puis ouvrir http://localhost:8501
+#
+# Premier lancement : téléchargement des modèles (Ollama ~6 Go, embeddings ~1,5 Go) et indexation du corpus.
+# Les lancements suivants réutilisent les volumes et démarrent en ~1 à 2 minutes.
+# Modèle plus léger (machine avec moins de 8 Go de RAM libre) :  OLLAMA_MODEL=llama3.2 docker compose up --build
+
+services:
+  ollama:
+    image: ollama/ollama:0.5.7
+    volumes:
+      - ollama:/root/.ollama
+    healthcheck:
+      test: ["CMD", "ollama", "list"]
+      interval: 10s
+      timeout: 5s
+      retries: 30
+    restart: unless-stopped
+
+  # Télécharge les modèles une seule fois (ils restent dans le volume « ollama »), puis s'arrête.
+  ollama-pull:
+    image: ollama/ollama:0.5.7
+    depends_on:
+      ollama:
+        condition: service_healthy
+    environment:
+      OLLAMA_HOST: http://ollama:11434
+    entrypoint: ["sh", "-c", "ollama pull ${OLLAMA_MODEL:-qwen2.5:7b} && ollama pull ${OLLAMA_FALLBACK_MODEL:-llama3.2}"]
+    restart: "no"
+
+  app:
+    build: .
+    image: ajiparaassist:latest
+    depends_on:
+      ollama-pull:
+        condition: service_completed_successfully
+    ports:
+      - "8501:8501"
+    environment:
+      LLM_PROVIDER: ollama
+      OLLAMA_BASE_URL: http://ollama:11434
+      OLLAMA_MODEL: ${OLLAMA_MODEL:-qwen2.5:7b}
+      OLLAMA_FALLBACK_MODEL: ${OLLAMA_FALLBACK_MODEL:-llama3.2}
+      MAX_ANSWER_TOKENS: ${MAX_ANSWER_TOKENS:-600}
+      INGEST_WEB: ${INGEST_WEB:-0}
+    volumes:
+      - chroma:/app/data/chroma          # index vectoriel (évite de réindexer à chaque lancement)
+      - huggingface:/models/huggingface  # modèles d'embedding et de re-ranking
+      - logs:/app/data/logs              # journal des actions (data/logs/actions.jsonl)
+    restart: unless-stopped
+
+volumes:
+  ollama:
+  chroma:
+  huggingface:
+  logs:

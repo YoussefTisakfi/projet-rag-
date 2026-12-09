@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 170" role="img" aria-label="AjiparaAssist — conseiller IA d'ajipara.ma">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#17a14f"/><stop offset="1" stop-color="#0a6b33"/>
+    </linearGradient>
+    <linearGradient id="o" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0" stop-color="#c98a06"/><stop offset=".55" stop-color="#f6c533"/><stop offset="1" stop-color="#ffe17a"/>
+    </linearGradient>
+    <linearGradient id="ot" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f8cf45"/><stop offset="1" stop-color="#d99a0b"/>
+    </linearGradient>
+  </defs>
+  <g transform="translate(10 18) scale(1.12)">
+    <rect x="38" y="6" width="44" height="108" rx="14" fill="url(#g)"/>
+    <rect x="6" y="38" width="108" height="44" rx="14" fill="url(#g)"/>
+    <path d="M24 100 C22 66 46 34 104 18 C98 56 74 86 30 96 Z" fill="url(#o)"/>
+    <path d="M30 96 C58 82 80 60 98 26" fill="none" stroke="#0b7a3b" stroke-width="5" stroke-linecap="round"/>
+    <path d="M33 101 C64 92 88 70 104 30" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" opacity=".9"/>
+    <circle cx="98" cy="98" r="17" fill="#ffffff"/>
+    <circle cx="98" cy="98" r="14" fill="#0a6b33"/>
+    <circle cx="91" cy="98" r="2.6" fill="#f6c533"/><circle cx="98" cy="98" r="2.6" fill="#f6c533"/><circle cx="105" cy="98" r="2.6" fill="#f6c533"/>
+  </g>
+  <g font-family="Poppins, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-weight="700">
+    <text x="165" y="86" font-size="66" fill="#0b8a40">Ajipara</text>
+    <text x="167" y="146" font-size="58" fill="url(#ot)">Assist</text>
+    <text x="378" y="142" font-size="17" font-weight="600" fill="#0b8a40" letter-spacing="0.5">conseiller IA</text>
+  </g>
+</svg>

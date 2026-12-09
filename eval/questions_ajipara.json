@@ -1,0 +1,206 @@
+[
+  {
+    "question": "À quelle concentration la vitamine C est-elle efficace ?",
+    "expected_sources": [
+      "guide_actifs_dermo.pdf"
+    ],
+    "expected_keywords": [
+      "20"
+    ]
+  },
+  {
+    "question": "Comment savoir si mon sérum à la vitamine C s'est oxydé ?",
+    "expected_sources": [
+      "guide_actifs_dermo.pdf"
+    ],
+    "expected_keywords": [
+      "orange"
+    ]
+  },
+  {
+    "question": "Peut-on utiliser du rétinol pendant la grossesse ?",
+    "expected_sources": [
+      "guide_actifs_dermo.pdf",
+      "faq_conseils_dermo.md"
+    ],
+    "expected_keywords": [
+      "grossesse"
+    ]
+  },
+  {
+    "question": "Comment débuter le rétinol sans irriter la peau ?",
+    "expected_sources": [
+      "guide_actifs_dermo.pdf",
+      "faq_conseils_dermo.md"
+    ],
+    "expected_keywords": [
+      "soir"
+    ]
+  },
+  {
+    "question": "Quelle quantité de crème solaire faut-il appliquer sur le visage ?",
+    "expected_sources": [
+      "guide_actifs_dermo.pdf",
+      "faq_conseils_dermo.md"
+    ],
+    "expected_keywords": [
+      "doigts"
+    ]
+  },
+  {
+    "question": "Quels ingrédients faut-il éviter sur une peau atopique ?",
+    "expected_sources": [
+      "guide_actifs_dermo.pdf",
+      "faq_conseils_dermo.md"
+    ],
+    "expected_keywords": [
+      "parfum"
+    ]
+  },
+  {
+    "question": "Combien de temps faut-il pour voir l'effet d'un soin anti-taches ?",
+    "expected_sources": [
+      "guide_actifs_dermo.pdf",
+      "faq_conseils_dermo.md"
+    ],
+    "expected_keywords": [
+      "semaines"
+    ]
+  },
+  {
+    "question": "Dans quel ordre appliquer mes soins le matin ?",
+    "expected_sources": [
+      "faq_conseils_dermo.md"
+    ],
+    "expected_keywords": [
+      "solaire"
+    ]
+  },
+  {
+    "question": "kifach nrteb routine dyali ?",
+    "expected_sources": [
+      "faq_conseils_dermo.md"
+    ],
+    "expected_keywords": []
+  },
+  {
+    "question": "Comment se débarrasser des boutons ?",
+    "expected_sources": [
+      "faq_conseils_dermo.md",
+      "guide_actifs_dermo.pdf"
+    ],
+    "expected_keywords": [
+      "salicylique"
+    ]
+  },
+  {
+    "question": "Quels sont les frais de livraison et à partir de quel montant est-elle gratuite ?",
+    "expected_sources": [
+      "politique_boutique_ajipara.html"
+    ],
+    "expected_keywords": [
+      "30",
+      "595"
+    ]
+  },
+  {
+    "question": "Quel est le délai de livraison en dehors de Casablanca ?",
+    "expected_sources": [
+      "politique_boutique_ajipara.html"
+    ],
+    "expected_keywords": [
+      "72"
+    ]
+  },
+  {
+    "question": "Peut-on payer par carte bancaire sur ajipara.ma ?",
+    "expected_sources": [
+      "politique_boutique_ajipara.html"
+    ],
+    "expected_keywords": [
+      "livraison"
+    ]
+  },
+  {
+    "question": "Les produits vendus sont-ils authentiques ?",
+    "expected_sources": [
+      "politique_boutique_ajipara.html"
+    ],
+    "expected_keywords": [
+      "originaux"
+    ]
+  },
+  {
+    "question": "Quel est le prix du sérum Hyalu B5 de La Roche-Posay ?",
+    "expected_sources": [
+      "catalogue_serum.md"
+    ],
+    "expected_keywords": [
+      "367"
+    ]
+  },
+  {
+    "question": "Avez-vous un écran solaire en gel SPF50+ à fini mat ?",
+    "expected_sources": [
+      "catalogue_solaire.md"
+    ],
+    "expected_keywords": [
+      "SPF50"
+    ]
+  },
+  {
+    "question": "Le sérum Caudalie Vinoperfect est-il en stock ?",
+    "expected_sources": [
+      "catalogue_serum.md"
+    ],
+    "expected_keywords": [
+      "stock"
+    ]
+  },
+  {
+    "question": "Qu'est-ce que le vitiligo ?",
+    "expected_sources": [
+      "https://fr.wikipedia.org/wiki/Vitiligo"
+    ],
+    "expected_keywords": [
+      "pigment"
+    ]
+  },
+  {
+    "question": "Qu'est-ce que le ghassoul et à quoi sert-il ?",
+    "expected_sources": [
+      "https://fr.wikipedia.org/wiki/Ghassoul"
+    ],
+    "expected_keywords": [
+      "argile"
+    ]
+  },
+  {
+    "question": "Le psoriasis est-il contagieux ?",
+    "expected_sources": [
+      "https://fr.wikipedia.org/wiki/Psoriasis"
+    ],
+    "expected_keywords": [
+      "contagieu"
+    ]
+  },
+  {
+    "question": "À quoi sert le minoxidil ?",
+    "expected_sources": [
+      "https://fr.wikipedia.org/wiki/Minoxidil"
+    ],
+    "expected_keywords": [
+      "cheveu"
+    ]
+  },
+  {
+    "question": "Qui a gagné la Coupe du monde de football 2022 ?",
+    "expected_sources": [],
+    "expected_keywords": []
+  },
+  {
+    "question": "Quelle est la capitale de l'Australie ?",
+    "expected_sources": [],
+    "expected_keywords": []
+  }
+]

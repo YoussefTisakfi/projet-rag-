@@ -1,0 +1,16 @@
+{
+  // F5 : lance l'interface en mode débogage (points d'arrêt possibles dans src/docagent/)
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Interface Streamlit (débogage)",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "streamlit",
+      "args": ["run", "app.py", "--server.headless", "true"],
+      "cwd": "${workspaceFolder}",
+      "python": "${workspaceFolder}\\.venv\\Scripts\\python.exe",
+      "justMyCode": true
+    }
+  ]
+}

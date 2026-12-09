@@ -1,0 +1,203 @@
+{
+  "config": {
+    "llm": "ollama",
+    "llm_model": "llama3.2",
+    "embedding_model": "intfloat/multilingual-e5-base",
+    "rerank_model": "cross-encoder/mmarco-mMiniLMv2-L12-H384-v1",
+    "chunk_size": 800,
+    "chunk_overlap": 120,
+    "k": 4
+  },
+  "metrics": {
+    "retrieval_hit@4": 0.917,
+    "citation_rate": 1.0,
+    "explicit_citation_rate": 0.75,
+    "citation_precision": 0.854,
+    "keyword_recall": 0.714,
+    "refusal_ok": 1.0,
+    "latency_mean_s": 66.893
+  },
+  "rows": [
+    {
+      "question": "Quel est le coût estimé de l'entraînement de GPT-3 ?",
+      "answer": "Le coût estimé de l'entraînement de GPT-3 est de 10 à 20 millions USD en ressources [1].",
+      "cited": [
+        "llm.pdf"
+      ],
+      "latency_s": 76.75,
+      "keyword_recall": 1.0,
+      "retrieval_hit": true,
+      "citation_rate": true,
+      "explicit_citation_rate": true,
+      "citation_precision": 1.0
+    },
+    {
+      "question": "Pourquoi un modèle de langage produit-il des hallucinations ?",
+      "answer": "Le modèle de langage produit des hallucinations car il invente des faits plausibles mais faux, en raison de sa prédiction probabiliste et pas d'accès à la vérité [1]. Cela se produit parce que le modèle reconnaît des patterns dans les données d'entraînement, mais ne comprend pas les concepts sous-jacents [1].",
+      "cited": [
+        "llm.pdf"
+      ],
+      "latency_s": 76.05,
+      "keyword_recall": 1.0,
+      "retrieval_hit": true,
+      "citation_rate": true,
+      "explicit_citation_rate": true,
+      "citation_precision": 1.0
+    },
+    {
+      "question": "Quels sont les composants d'une couche Transformer ?",
+      "answer": "Une couche Transformer est composée de plusieurs éléments :\n\n- Les embeddings + Positional Encoding pour convertir les mots en vecteurs avec position [1].\n- La multi-head self-attention, qui permet à chaque token de voir tous les autres tokens [2].\n- Une feed-forward network (couche de neurons traditionnel) pour améliorer la représentation du texte [2][3].\n- Les residual connections pour aider le gradient à circuler et améliorer l'apprentissage [2][4].\n- La layer normalization pour stabiliser l'entraînement et éviter les explosions de valeurs [2][4].\n\nCes éléments sont empilés en couches, avec chaque couche raffinant la représentation du texte un peu plus [5].",
+      "cited": [
+        "llm.pdf",
+        "llm.pdf",
+        "guide-rattrapage-tp1-tp5.pdf",
+        "llm.pdf"
+      ],
+      "latency_s": 98.61,
+      "keyword_recall": 1.0,
+      "retrieval_hit": true,
+      "citation_rate": true,
+      "explicit_citation_rate": true,
+      "citation_precision": 0.75
+    },
+    {
+      "question": "Quelle est la différence entre sous-apprentissage et surapprentissage ?",
+      "answer": "Le sous-apprentissage consiste à choisir un modèle simple pour éviter les erreurs de validation élevées, tandis que le surapprentissage implique d'utiliser des modèles plus complexes pour capturer les détails et les bruits mémorisés. Cela nécessite de trouver une complexité optimale pour généraliser bien à nouveau.",
+      "cited": [
+        "Introduction_Machine_Learning.pptx"
+      ],
+      "latency_s": 51.29,
+      "keyword_recall": 1.0,
+      "retrieval_hit": true,
+      "citation_rate": true,
+      "explicit_citation_rate": false,
+      "citation_precision": 1.0
+    },
+    {
+      "question": "En quoi consiste le clustering ?",
+      "answer": "Le clustering consiste à découvrir des groupes de observations similaires [1]. Le modèle cherche des observations qui correspondent aux autres dans un groupe, sans cible spécifique à prédire [1]. Les groupes découverts ne correspondent pas forcément à des profils utiles, mais peuvent être utilisés pour segmenter une clientèle ou adapter les offres [1].",
+      "cited": [
+        "Introduction_Machine_Learning.pptx"
+      ],
+      "latency_s": 38.84,
+      "keyword_recall": 1.0,
+      "retrieval_hit": true,
+      "citation_rate": true,
+      "explicit_citation_rate": true,
+      "citation_precision": 1.0
+    },
+    {
+      "question": "Quelle approche a été choisie pour détecter les ordonnances incomplètes en pharmacie, et pourquoi ?",
+      "answer": "Une approche de machine learning [2] a été choisie pour détecter les ordonnances incomplètes en pharmacie. Cette approche est retenue car elle permet une analyse automatique des données d'ordonnance et une détection précise des champs manquants, ce qui réduit le risque d'erreurs humaines [2][4].",
+      "cited": [
+        "cas1-pharmacie.md",
+        "cas1-pharmacie.md"
+      ],
+      "latency_s": 55.51,
+      "keyword_recall": 0.0,
+      "retrieval_hit": true,
+      "citation_rate": true,
+      "explicit_citation_rate": true,
+      "citation_precision": 1.0
+    },
+    {
+      "question": "Pourquoi utiliser un RAG pour répondre aux questions sur le règlement intérieur ?",
+      "answer": "Le projet utilise une approche de réponse automatique générative (RAG) [2][3] car elle permet de fournir des réponses immédiates et personnalisées aux questions des étudiants, ce qui est particulièrement important pour le secrétariat qui traite aujourd'hui les mêmes questions une par une par courriel. La RAG est également adaptée à la nature du règlement intérieur, qui nécessite de fournir des informations précises et concises [1].",
+      "cited": [
+        "cas2-reglement.md",
+        "cas2-reglement.md",
+        "cas2-reglement.md"
+      ],
+      "latency_s": 65.68,
+      "keyword_recall": 0.0,
+      "retrieval_hit": true,
+      "citation_rate": true,
+      "explicit_citation_rate": true,
+      "citation_precision": 1.0
+    },
+    {
+      "question": "Quelle approche est retenue pour prioriser les avis clients négatifs ?",
+      "answer": "La régression logistique [2] est utilisée. Elle est entraînée sur des avis étiquetés [2][4].",
+      "cited": [
+        "TP1 complet cadrer une application IA et préparer l'environnement.pdf",
+        "cas3-avis-negatifs.md"
+      ],
+      "latency_s": 56.14,
+      "keyword_recall": 0.0,
+      "retrieval_hit": true,
+      "citation_rate": true,
+      "explicit_citation_rate": true,
+      "citation_precision": 0.5
+    },
+    {
+      "question": "Combien de tests contient le kit sentiment-app du TP1 ?",
+      "answer": "Le kit sentiment-app du TP1 contient 38 tests. \n\n[1]",
+      "cited": [
+        "guide-rattrapage-tp1-tp5.pdf"
+      ],
+      "latency_s": 68.89,
+      "keyword_recall": 1.0,
+      "retrieval_hit": false,
+      "citation_rate": true,
+      "explicit_citation_rate": true,
+      "citation_precision": 0.0
+    },
+    {
+      "question": "Quel résultat est attendu au tout premier lancement de pytest -q dans le TP1 ?",
+      "answer": "Le résultat attendu au tout premier lancement de pytest -q dans le TP1 est 3 failed, 31 passed, 4 skipped [2]. Ce contrôle doit être rouge, et c'est voulu.",
+      "cited": [
+        "guide-rattrapage-tp1-tp5.pdf"
+      ],
+      "latency_s": 66.9,
+      "keyword_recall": 1.0,
+      "retrieval_hit": true,
+      "citation_rate": true,
+      "explicit_citation_rate": true,
+      "citation_precision": 1.0
+    },
+    {
+      "question": "Quels TP sont couverts par le guide de rattrapage et quel est le thème de chacun ?",
+      "answer": "Le guide de rattrapage couvre les TPs 1, 2, 3 et 4. Les détails sur chaque TP ne sont pas fournis dans les extraits donnés, mais on peut en déduire que :\n\n- Le TP 1 est lié à la mise en œuvre d'applications intelligentes.\n- Le TP 2 n'est pas explicitement mentionné dans les extraits, mais il est probablement lié au même thème que le TP 1.\n- Le TP 3 est mentionné comme étant l'interface pour un dépôt de kits.\n- Le TP 4 est mentionné comme étant lié à la mise en œuvre d'applications intelligentes et aux tests du kit.\n\nCependant, sans plus d'informations, il est difficile de détailler le thème de chacun des TPs.",
+      "cited": [
+        "guide-rattrapage-tp1-tp5.pdf",
+        "guide-rattrapage-tp1-tp5.pdf"
+      ],
+      "latency_s": 105.08,
+      "keyword_recall": 0.0,
+      "retrieval_hit": true,
+      "citation_rate": true,
+      "explicit_citation_rate": false,
+      "citation_precision": 1.0
+    },
+    {
+      "question": "Quels sont les sept dossiers attendus dans la structure du projet sentiment-app ?",
+      "answer": "Les sept dossiers attendus dans la structure du projet sentiment-app sont app, data, docs, models, scripts, tests et ui.",
+      "cited": [
+        "guide-rattrapage-tp1-tp5.pdf",
+        "TP1 complet cadrer une application IA et préparer l'environnement.pdf"
+      ],
+      "latency_s": 52.46,
+      "keyword_recall": 1.0,
+      "retrieval_hit": true,
+      "citation_rate": true,
+      "explicit_citation_rate": false,
+      "citation_precision": 1.0
+    },
+    {
+      "question": "Qui a gagné la Coupe du monde de football 2022 ?",
+      "answer": "Je suis désolé, mais les documents fournis ne contiennent pas cette information.",
+      "cited": [],
+      "latency_s": 53.08,
+      "keyword_recall": 1.0,
+      "refusal_ok": true
+    },
+    {
+      "question": "Quel est le salaire moyen d'un data scientist au Maroc ?",
+      "answer": "Les documents fournis ne contiennent pas cette information.",
+      "cited": [],
+      "latency_s": 71.22,
+      "keyword_recall": 1.0,
+      "refusal_ok": true
+    }
+  ]
+}

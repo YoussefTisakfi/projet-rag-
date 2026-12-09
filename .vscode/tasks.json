@@ -1,0 +1,63 @@
+{
+  // Menu Terminal > Exécuter la tâche… (ou Ctrl+Maj+P > « Tasks: Run Task »)
+  "version": "2.0.0",
+  "options": { "cwd": "${workspaceFolder}" },
+  "tasks": [
+    {
+      "label": "Démarrer le projet",
+      "detail": "Vérifie Ollama, lance les tests, puis ouvre l'interface Streamlit",
+      "dependsOrder": "sequence",
+      "dependsOn": ["1 · Vérifier Ollama", "2 · Tests unitaires", "3 · Lancer l'interface"],
+      "problemMatcher": []
+    },
+    {
+      "label": "1 · Vérifier Ollama",
+      "type": "shell",
+      "command": "ollama list",
+      "presentation": { "panel": "shared", "reveal": "always", "clear": false },
+      "problemMatcher": []
+    },
+    {
+      "label": "2 · Tests unitaires",
+      "type": "shell",
+      "command": ".\\.venv\\Scripts\\python.exe -m pytest -q",
+      "presentation": { "panel": "shared", "reveal": "always" },
+      "problemMatcher": []
+    },
+    {
+      "label": "3 · Lancer l'interface",
+      "type": "shell",
+      "command": ".\\.venv\\Scripts\\streamlit.exe run app.py",
+      "isBackground": true,
+      "presentation": { "panel": "dedicated", "reveal": "always", "focus": true },
+      "problemMatcher": {
+        "pattern": { "regexp": "^__never__$" },
+        "background": { "activesBegin": true, "beginsPattern": "Streamlit", "endsPattern": "Local URL" }
+      }
+    },
+    {
+      "label": "Indexer le corpus (DOCS_DIR)",
+      "type": "shell",
+      "command": ".\\.venv\\Scripts\\python.exe -m docagent.ingest",
+      "problemMatcher": []
+    },
+    {
+      "label": "Construire le corpus AjiparaAssist",
+      "type": "shell",
+      "command": ".\\.venv\\Scripts\\python.exe scripts\\build_corpus_ajipara.py \"C:/Users/Lenovo/Desktop/emsi/5iir/pfa/tester 1/ajiparassist/data\"",
+      "problemMatcher": []
+    },
+    {
+      "label": "Évaluer AjiparaAssist",
+      "type": "shell",
+      "command": ".\\.venv\\Scripts\\python.exe eval\\evaluate.py --questions eval\\questions_ajipara.json --out eval\\results\\ajipara_hybride.json",
+      "problemMatcher": []
+    },
+    {
+      "label": "Évaluer le RAG",
+      "type": "shell",
+      "command": ".\\.venv\\Scripts\\python.exe eval\\evaluate.py",
+      "problemMatcher": []
+    }
+  ]
+}

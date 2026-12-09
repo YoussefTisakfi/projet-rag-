@@ -1,0 +1,136 @@
+[
+  {
+    "question": "Quel est le coût estimé de l'entraînement de GPT-3 ?",
+    "expected_sources": [
+      "llm.pdf"
+    ],
+    "expected_keywords": [
+      "millions"
+    ]
+  },
+  {
+    "question": "Pourquoi un modèle de langage produit-il des hallucinations ?",
+    "expected_sources": [
+      "llm.pdf"
+    ],
+    "expected_keywords": [
+      "probabiliste"
+    ]
+  },
+  {
+    "question": "Quels sont les composants d'une couche Transformer ?",
+    "expected_sources": [
+      "llm.pdf"
+    ],
+    "expected_keywords": [
+      "attention",
+      "feed-forward"
+    ]
+  },
+  {
+    "question": "Quelle est la différence entre sous-apprentissage et surapprentissage ?",
+    "expected_sources": [
+      "Introduction_Machine_Learning.pptx"
+    ],
+    "expected_keywords": [
+      "validation"
+    ]
+  },
+  {
+    "question": "En quoi consiste le clustering ?",
+    "expected_sources": [
+      "Introduction_Machine_Learning.pptx"
+    ],
+    "expected_keywords": [
+      "groupes"
+    ]
+  },
+  {
+    "question": "Quelle approche a été choisie pour détecter les ordonnances incomplètes en pharmacie, et pourquoi ?",
+    "expected_sources": [
+      "cas1-pharmacie.md"
+    ],
+    "expected_keywords": [
+      "règles métier"
+    ]
+  },
+  {
+    "question": "Pourquoi utiliser un RAG pour répondre aux questions sur le règlement intérieur ?",
+    "expected_sources": [
+      "cas2-reglement.md"
+    ],
+    "expected_keywords": [
+      "article"
+    ]
+  },
+  {
+    "question": "Quelle approche est retenue pour prioriser les avis clients négatifs ?",
+    "expected_sources": [
+      "cas3-avis-negatifs.md"
+    ],
+    "expected_keywords": [
+      "machine learning"
+    ]
+  },
+  {
+    "question": "Combien de tests contient le kit sentiment-app du TP1 ?",
+    "expected_sources": [
+      "TP1-ENONCE.md",
+      "TP1 complet cadrer une application IA et préparer l'environnement.pdf",
+      "guide-rattrapage-tp1-tp5.pdf"
+    ],
+    "expected_keywords": [
+      "38"
+    ]
+  },
+  {
+    "question": "Quel résultat est attendu au tout premier lancement de pytest -q dans le TP1 ?",
+    "expected_sources": [
+      "TP1-ENONCE.md",
+      "TP1 complet cadrer une application IA et préparer l'environnement.pdf",
+      "guide-rattrapage-tp1-tp5.pdf"
+    ],
+    "expected_keywords": [
+      "3 failed"
+    ]
+  },
+  {
+    "question": "Quels TP sont couverts par le guide de rattrapage et quel est le thème de chacun ?",
+    "expected_sources": [
+      "guide-rattrapage-tp1-tp5.pdf"
+    ],
+    "expected_keywords": [
+      "API",
+      "Streamlit"
+    ]
+  },
+  {
+    "question": "Quels sont les sept dossiers attendus dans la structure du projet sentiment-app ?",
+    "expected_sources": [
+      "guide-rattrapage-tp1-tp5.pdf",
+      "TP1-ENONCE.md",
+      "TP1 complet cadrer une application IA et préparer l'environnement.pdf"
+    ],
+    "expected_keywords": [
+      "models",
+      "tests",
+      "scripts"
+    ]
+  },
+  {
+    "question": "Qui a gagné la Coupe du monde de football 2022 ?",
+    "expected_sources": [],
+    "expected_keywords": [
+      "ne contiennent pas"
+    ],
+    "comment": "Hors corpus : l'agent doit refuser au lieu d'utiliser ses connaissances générales."
+  },
+  {
+    "question": "Quel est le salaire moyen d'un data scientist au Maroc ?",
+    "expected_sources": [],
+    "expected_keywords": [
+      "ne contiennent pas"
+    ],
+    "comment": "Hors corpus."
+  }
+]

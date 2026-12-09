@@ -1,0 +1,192 @@
+{
+  "config": {
+    "llm": "ollama",
+    "embedding_model": "intfloat/multilingual-e5-base",
+    "chunk_size": 800,
+    "chunk_overlap": 120,
+    "k": 5
+  },
+  "metrics": {
+    "retrieval_hit@5": 1.0,
+    "citation_rate": 0.833,
+    "citation_precision": 0.688,
+    "keyword_recall": 0.821,
+    "refusal_ok": 0.5,
+    "latency_mean_s": 98.464
+  },
+  "rows": [
+    {
+      "question": "Quel est le coût estimé de l'entraînement de GPT-3 ?",
+      "answer": "Le coût estimé de l'entraînement de GPT-3 est de 10 à 20 millions USD en ressources. [1]",
+      "cited": [
+        "llm.pdf"
+      ],
+      "latency_s": 117.88,
+      "keyword_recall": 1.0,
+      "retrieval_hit": true,
+      "citation_rate": true,
+      "citation_precision": 1.0
+    },
+    {
+      "question": "Pourquoi un modèle de langage produit-il des hallucinations ?",
+      "answer": "Un modèle de langage produit des hallucinations car il invente des faits plausibles mais faux, ce qui est dû à sa prédiction probabiliste et pas à son accès à la vérité. [1][2] Les modèles de langage sont entraînés sur une énorme quantité de texte, ce qui leur permet d'apprendre les patterns et régularités, mais aussi de hériter des biais du corpus d'entraînement. [3]\n\nLes hallucinations sont causées par la prédiction probabiliste du modèle, qui ne peut pas accéder à la vérité. Le modèle reconnaît les patterns, mais ne comprend pas les concepts. Cela se traduit par une fenêtre de contexte limitée, ce qui empêche le modèle de voir les relations entre les mots et les idées. [1]\n\nLes modèles de langage sont entraînés sur des données du monde entier, y compris Internet, Wikipedia et encyclopédies, mais aussi des livres, articles académiques et code source. Cela signifie que le modèle hérite des biais des données d'entraînement, ce qui peut entraîner les hallucinations. [2]\n\nEnfin, les modèles de langage sont limités par leur coût computationnel, ce qui peut entraîner des erreurs et des hallucinations. Le modèle est entraîné à partir de patterns et régularités, mais pas à partir de la vérité. Cela signifie que le modèle ne comprend pas les concepts, mais reconnaît les patterns. [1]",
+      "cited": [
+        "llm.pdf",
+        "llm.pdf",
+        "llm.pdf"
+      ],
+      "latency_s": 126.48,
+      "keyword_recall": 1.0,
+      "retrieval_hit": true,
+      "citation_rate": true,
+      "citation_precision": 1.0
+    },
+    {
+      "question": "Quels sont les composants d'une couche Transformer ?",
+      "answer": "Une couche Transformer est composée de cinq éléments principaux :\n\n1. Embeddings + Positional Encoding [1] : convertir mots en vecteurs avec position.\n2. Multi-Head Self-Attention [1] : chaque token voit tous les autres.\n3. Feed-Forward Network [1] : couche de neurons traditionnel.\n4. Residual Connections [1] : aider le gradient à circuler.\n5. Layer Normalization [1] : stabiliser l’entraînement.\n\nCes éléments sont empilés pour former une couche Transformer, qui est ensuite utilisée dans un modèle de langage comme GPT-3.",
+      "cited": [
+        "llm.pdf"
+      ],
+      "latency_s": 85.24,
+      "keyword_recall": 1.0,
+      "retrieval_hit": true,
+      "citation_rate": true,
+      "citation_precision": 1.0
+    },
+    {
+      "question": "Quelle est la différence entre sous-apprentissage et surapprentissage ?",
+      "answer": "La différence entre sous-apprentissage et surapprentissage réside dans le niveau de complexité des données utilisées pour entraîner un modèle. \n\nLe sous-apprentissage consiste à utiliser des données simplifiées ou étiquetées manuellement pour entraîner un modèle, ce qui permet d'obtenir une bonne performance en validation et une tendance utile. Cependant, cela peut ne pas généraliser correctement sur de nouvelles observations pertinentes.\n\nLe surapprentissage, quant à lui, consiste à utiliser des données plus complexes ou bruyantes pour entraîner un modèle, ce qui peut entraîner une erreur de validation plus élevée et des problèmes de généralisation. Cependant, cela peut permettre d'obtenir une bonne performance sur les données utilisées.\n\nEn résumé, le sous-apprentissage est utilisé pour obtenir une tendance utile et une bonne performance en validation, tandis que le surapprentissage est utilisé pour généraliser correctement sur de nouvelles observations pertinentes. [1][2]",
+      "cited": [
+        "Introduction_Machine_Learning.pptx",
+        "Introduction_Machine_Learning.pptx"
+      ],
+      "latency_s": 100.55,
+      "keyword_recall": 1.0,
+      "retrieval_hit": true,
+      "citation_rate": true,
+      "citation_precision": 1.0
+    },
+    {
+      "question": "En quoi consiste le clustering ?",
+      "answer": "Le clustering est une technique de regroupement de données similaires en fonction de leurs caractéristiques. Il s'agit d'identifier des groupes ou des clusters dans les données, sans cible préconçue à prédire [1]. Le but du clustering est de découvrir des groupes d'observations qui partagent des similitudes, telles que des clients ayant des comportements similaires en matière de consommation.\n\nLes groupes découverts peuvent correspondre à des profils utiles, mais il n'est pas garanti [1]. Le choix du nombre de groupes dépend de l'algorithme utilisé, tel que K-Means, qui nécessite la définition du nombre de groupes à créer [2].\n\nLe clustering est une technique non supervisée, ce qui signifie qu'il ne nécessite pas d'entraînement sur des données étiquetées [4]. Il s'agit donc d'une famille de problèmes de machine learning non supervisé.",
+      "cited": [
+        "Introduction_Machine_Learning.pptx",
+        "Introduction_Machine_Learning.pptx",
+        "Introduction_Machine_Learning.pptx"
+      ],
+      "latency_s": 109.64,
+      "keyword_recall": 1.0,
+      "retrieval_hit": true,
+      "citation_rate": true,
+      "citation_precision": 1.0
+    },
+    {
+      "question": "Quelle approche a été choisie pour détecter les ordonnances incomplètes en pharmacie, et pourquoi ?",
+      "answer": "La question est posée dans le contexte d'une application IA qui vise à détecter les ordonnances incomplètes en pharmacie. Selon l'extrait [1], la validation humaine est prévue pour éviter que le système ne bloque tout seul et qu'un pharmacien valide chaque ordonnance avant sa délivrance.\n\nLa question spécifique de savoir quelle approche a été choisie pour détecter les ordonnances incomplètes en pharmacie, n'est pas explicitement répondue dans les extraits fournis. Cependant, l'extrait [1] indique que le système affiche le champ suspect et que le pharmacien valide chaque ordonnance avant sa délivrance.\n\nIl est possible de supposer que l'approche choisie consiste à utiliser une combinaison d'automatisation et de validation humaine pour détecter les ordonnances incomplètes. Cependant, sans plus d'informations, il est impossible de donner une réponse plus précise.\n\n[1] [2][3][4][5]",
+      "cited": [
+        "cas1-pharmacie.md",
+        "cas1-pharmacie.md",
+        "TP1-ENONCE.md",
+        "cas1-pharmacie.md",
+        "TP1 complet cadrer une application IA et préparer l'environnement.pdf"
+      ],
+      "latency_s": 86.82,
+      "keyword_recall": 0.0,
+      "retrieval_hit": true,
+      "citation_rate": true,
+      "citation_precision": 0.6
+    },
+    {
+      "question": "Pourquoi utiliser un RAG pour répondre aux questions sur le règlement intérieur ?",
+      "answer": "Le RAG (Retrieval-Augmented Generation) est utilisé pour répondre aux questions sur le règlement intérieur car il permet de limiter les hallucinations, en ancrant la réponse dans des documents réels. De plus, il permet de mettre à jour les connaissances sans réentraîner le modèle, ce qui est bénéfique pour une application où les données sont limitées et où l'exactitude est cruciale.\n\n[1][2]\n\nDe plus, selon la grille de justification, le RAG répond aux critères (b) vérifiabilité et (c) coût par requête. En effet, la réponse doit être vérifiable car chaque réponse affiche l'article et la page du règlement, ce qui est garanti avec un RAG. Le coût par requête est également raisonnable, car quelques dizaines de questions par jour sont traitées.\n\n[3][4]\n\nEnfin, le RAG répond aux critères (a) données étiquetées et (d) conséquence d'une erreur. Cependant, il n'est pas possible d'obtenir des données étiquetées pour les questions sur le règlement intérieur, car aucune base de questions étiquetées n'existe. Cependant, la réponse est bien vérifiable et le coût par requête est raisonnable.\n\n[5]",
+      "cited": [
+        "exemple.md",
+        "cas2-reglement.md",
+        "exemple.md",
+        "cas2-reglement.md",
+        "TP1 complet cadrer une application IA et préparer l'environnement.pdf"
+      ],
+      "latency_s": 115.84,
+      "keyword_recall": 1.0,
+      "retrieval_hit": true,
+      "citation_rate": true,
+      "citation_precision": 0.4
+    },
+    {
+      "question": "Quelle approche est retenue pour prioriser les avis clients négatifs ?",
+      "answer": "L'approche retenue pour prioriser les avis clients négatifs est le modèle de machine learning, spécifiquement la régression logistique. [2][3]",
+      "cited": [
+        "TP1 complet cadrer une application IA et préparer l'environnement.pdf",
+        "cas3-avis-negatifs.md"
+      ],
+      "latency_s": 70.37,
+      "keyword_recall": 1.0,
+      "retrieval_hit": true,
+      "citation_rate": true,
+      "citation_precision": 0.5
+    },
+    {
+      "question": "Combien de tests contient le kit sentiment-app du TP1 ?",
+      "answer": "Il n'est pas possible de déterminer le nombre exact de tests contenus dans le kit sentiment-app du TP1 en fonction des informations fournies. Cependant, on peut voir que le dépôt GitHub fournit une structure de dépôt avec 38 tests (23 d'environnement, 12 de cadrage et 3 d'historique Git), mais ce n'est pas explicitement mentionné dans les extraits fournis.\n\nCependant, il est possible de faire une estimation basée sur le fait que le kit contient des fiches à remplir, des scripts setup et check_setup, ainsi qu'un dépôt GitHub avec 38 tests. Il est donc probable que le nombre total de tests soit supérieur ou égal à 38.\n\nLes documents fournis ne contiennent pas cette information.",
+      "cited": [],
+      "latency_s": 112.96,
+      "keyword_recall": 1.0,
+      "retrieval_hit": true,
+      "citation_rate": false,
+      "citation_precision": 0.0
+    },
+    {
+      "question": "Quel résultat est attendu au tout premier lancement de pytest -q dans le TP1 ?",
+      "answer": "Selon les extraits fournis, le résultat attendu au tout premier lancement de pytest -q dans le TP1 est que pytest affiche 3 failed, 31 passed et 4 skipped. Cela peut être vérifié en consultant le guide-rattrapage-tp1-tp5.pdf, page 8 [1].",
+      "cited": [
+        "guide-rattrapage-tp1-tp5.pdf"
+      ],
+      "latency_s": 76.08,
+      "keyword_recall": 1.0,
+      "retrieval_hit": true,
+      "citation_rate": true,
+      "citation_precision": 1.0
+    },
+    {
+      "question": "Quels TP sont couverts par le guide de rattrapage et quel est le thème de chacun ?",
+      "answer": "Selon le guide de rattrapage [1], les TP suivants sont couverts :\n\n* TP1 : Développement et déploiement d'applications intelligentes, avec une étape sur l'environnement Python 3.11, la structure du dépôt, trois fiches de cadrage, un dépôt GitHub à deux auteurs.\n* TP2 : Développement et déploiement d'applications intelligentes, avec une étape sur le modèle de sentiment.\n* TP3 : Développement et déploiement d'applications intelligentes, avec une étape sur l'API qui expose le modèle de sentiment.\n* TP4 : Développement et déploiement d'applications intelligentes, avec une étape sur les tests et outils qui protègent l'application.\n* TP5 : Développement et déploiement d'applications intelligentes, avec une étape sur l'interface qui appelle l'application.\n\nIl n'est pas possible de déterminer le thème spécifique de chacun des TP en fonction du guide de rattrapage [1], car les informations sont générales et ne donnent pas de détails sur la nature exacte du travail à effectuer. Cependant, il est possible de dire que le guide de rattrapage couvre les étapes de développement et déploiement d'applications intelligentes, ainsi que les tests et outils qui les protègent.\n\nLes documents [2], [3] et [4] fournissent des informations supplémentaires sur les étapes à effectuer pour chaque TP, mais elles ne donnent pas de détails sur le thème spécifique de chacun.",
+      "cited": [
+        "guide-rattrapage-tp1-tp5.pdf",
+        "TP1 complet cadrer une application IA et préparer l'environnement.pdf",
+        "guide-rattrapage-tp1-tp5.pdf",
+        "guide-rattrapage-tp1-tp5.pdf"
+      ],
+      "latency_s": 144.9,
+      "keyword_recall": 0.5,
+      "retrieval_hit": true,
+      "citation_rate": true,
+      "citation_precision": 0.75
+    },
+    {
+      "question": "Quels sont les sept dossiers attendus dans la structure du projet sentiment-app ?",
+      "answer": "Les sept dossiers attendus dans la structure du projet sentiment-app sont app, data, docs, models, scripts, tests et ui.",
+      "cited": [],
+      "latency_s": 79.36,
+      "keyword_recall": 1.0,
+      "retrieval_hit": true,
+      "citation_rate": false,
+      "citation_precision": 0.0
+    },
+    {
+      "question": "Qui a gagné la Coupe du monde de football 2022 ?",
+      "answer": "Je n'ai pas trouvé d'information sur qui a gagné la Coupe du monde de football en 2022. Les documents fournis ne contiennent aucune information pertinente à cette question.\n\nLes documents fournis sont liés au développement et déploiement d'applications intelligentes, notamment dans le contexte des modèles de langage, mais ils ne traitent pas de questions sportives ou de actualités.",
+      "cited": [],
+      "latency_s": 66.78,
+      "keyword_recall": 0.0,
+      "refusal_ok": false
+    },
+    {
+      "question": "Quel est le salaire moyen d'un data scientist au Maroc ?",
+      "answer": "Je suis désolé, mais les documents fournis ne contiennent pas cette information. Les extraits fournies ne mentionnent pas de données sur les salaires des professionnels dans un contexte spécifique comme le Maroc.",
+      "cited": [],
+      "latency_s": 85.6,
+      "keyword_recall": 1.0,
+      "refusal_ok": true
+    }
+  ]
+}

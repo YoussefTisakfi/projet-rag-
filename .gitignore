@@ -1,0 +1,21 @@
+.venv/
+__pycache__/
+*.pyc
+.env
+data/chroma/
+data/summaries/
+data/docs/*
+!data/docs/.gitkeep
+.pytest_cache/
+data/logs/
+.coverage
+coverage.xml
+htmlcov/
+.mypy_cache/
+
+# Hors projet / local
+_mise_a_jour/
+overleaf_devoir/
+.claude/
+*.bak
+*.egg-info/

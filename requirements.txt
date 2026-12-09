@@ -1,0 +1,29 @@
+# --- Orchestration LLM / RAG ---
+langchain>=0.3,<0.4
+langchain-core>=0.3,<0.4
+langchain-community>=0.3,<0.4
+langchain-text-splitters>=0.3,<0.4
+langgraph>=0.2,<0.3
+
+# --- LLM (Ollama local par défaut, Claude en option) ---
+langchain-ollama>=0.2,<0.4
+langchain-anthropic>=0.3,<0.4
+
+# --- Embeddings + base vectorielle ---
+langchain-huggingface>=0.1,<0.2
+sentence-transformers>=3.0
+langchain-chroma>=0.1.4,<0.3
+chromadb>=0.5
+rank-bm25>=0.2.2
+
+# --- Ingestion ---
+pymupdf>=1.24
+trafilatura>=1.12
+
+# --- Interface + utilitaires ---
+streamlit>=1.38
+python-dotenv>=1.0
+
+# --- Tests ---
+pytest>=8.0
+python-pptx>=1.0
