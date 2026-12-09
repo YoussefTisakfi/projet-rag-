@@ -30,7 +30,14 @@ jobs:
           pip install --no-deps -e .
 
       - name: Tests unitaires et d'intégration + couverture
-        run: pytest --cov=docagent --cov-report=term --cov-report=xml --cov-fail-under=70
+        shell: bash
+        run: |
+          set +e
+          pytest -rfE --cov=docagent --cov-report=term --cov-report=xml --cov-fail-under=70 2>&1 | tee pytest.log
+          status=${PIPESTATUS[0]}
+          # chaque échec devient une annotation visible sur la page de la CI
+          grep -E "^(FAILED|ERROR)|Required test coverage" pytest.log | while read -r line; do echo "::error::$line"; done
+          exit $status
 
       - name: Typage (mypy)
         run: mypy
