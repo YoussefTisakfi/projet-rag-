@@ -144,7 +144,7 @@
 }
 
 \zone{1.2 Écarts avec la version finale}{fonctionnalités ajoutées, modifiées ou abandonnées, et pourquoi}{%
-\textbf{Ajoutées :} cas d'application réel AjiparaAssist (notre PFA) au lieu du seul corpus de cours ; recherche hybride BM25 + vecteurs fusionnés par RRF (les embeddings ratent les termes exacts : « Hyalu B5 », « SPF50+ », prix) ; re-ranking par cross-encoder ; mode Approfondie (agent ReAct LangGraph) ; banque de 85 questions et « questions similaires » dans l'interface ; résumés mis en cache ; repli automatique sur \texttt{llama3.2} si la RAM manque ; option Claude par API ; \textbf{garde-fous} (neutralisation des injections de prompt cachées dans les documents, filtrage des liens contre le SSRF, contrôle des fichiers envoyés) ; \textbf{validation humaine} avant de retirer un document ou d'indexer des liens ; \textbf{journal des actions} (JSON Lines) ; \textbf{conteneurisation} Docker + docker-compose (lancement en une commande) ; \textbf{intégration continue} GitHub Actions (63 tests, couverture, mypy, construction de l'image).
+\textbf{Ajoutées :} \textbf{Holler}, petit LLM (2,19 M paramètres) entraîné de zéro par nous sur la FAQ, sans poids pré-entraînés, pour répondre instantanément aux questions fréquentes ; cas d'application réel AjiparaAssist (notre PFA) au lieu du seul corpus de cours ; recherche hybride BM25 + vecteurs fusionnés par RRF (les embeddings ratent les termes exacts : « Hyalu B5 », « SPF50+ », prix) ; re-ranking par cross-encoder ; mode Approfondie (agent ReAct LangGraph) ; banque de 85 questions et « questions similaires » dans l'interface ; résumés mis en cache ; repli automatique sur \texttt{llama3.2} si la RAM manque ; option Claude par API ; \textbf{garde-fous} (neutralisation des injections de prompt cachées dans les documents, filtrage des liens contre le SSRF, contrôle des fichiers envoyés) ; \textbf{validation humaine} avant de retirer un document ou d'indexer des liens ; \textbf{journal des actions} (JSON Lines) ; \textbf{conteneurisation} Docker + docker-compose (lancement en une commande) ; \textbf{intégration continue} GitHub Actions (69 tests, couverture, mypy, construction de l'image).
 
 \textbf{Modifiées :} LLM par défaut \texttt{llama3.2} $\rightarrow$ \texttt{qwen2.5:7b}, car le mode agent de \texttt{llama3.2} se contredisait ; top-5 $\rightarrow$ 12 candidats re-classés, 4 gardés (citations exactes 69\,\% $\rightarrow$ 85\,\%, temps 98\,s $\rightarrow$ 67\,s).
 
@@ -208,8 +208,12 @@ Comment permettre à un client ou à un conseiller d'ajipara.ma d'obtenir, en la
   \draw[{Stealth[length=2.2mm]}-{Stealth[length=2.2mm]},thick,navy,dashed] (ag.north -| llm.south) -- (11.25,-4.03) node[pos=0.5,right,lab]{appelle};
   \draw[arr,dashed] (ev.north) -- (2.6,-4.03) node[pos=0.5,right,lab]{mesure};
 
+  % --- Ligne 4 : Holler, modele entraine de zero ---
+  \node[blk,text width=10.6cm] (hol) at (5.8,-7.15) {\textbf{7. Holler : notre LLM entraîné de zéro} (PyTorch)\\FAQ (117 questions) $\rightarrow$ tokenizer BPE + transformer 2,19 M paramètres $\rightarrow$ réponse en 0,3\,s};
+  \draw[{Stealth[length=2.2mm]}-{Stealth[length=2.2mm]},thick,navy] (ui.west) -- ++(-0.2,0) |- (hol.west);
+
   % --- Environnement de deploiement ---
-  \node[draw=navy!60,dashed,rounded corners,inner sep=7pt,fit=(src)(db)(ui)(llm)(ag)(ev)] (env) {};
+  \node[draw=navy!60,dashed,rounded corners,inner sep=7pt,fit=(src)(db)(ui)(llm)(ag)(ev)(hol)] (env) {};
   \node[lab,anchor=north] at (env.south) {Environnement : conteneurs Docker (\texttt{docker compose up} : app Streamlit + Ollama), CPU sans GPU $\rightarrow$ http://localhost:8501};
 \end{tikzpicture}
 }
@@ -217,14 +221,14 @@ Comment permettre à un client ou à un conseiller d'ajipara.ma d'obtenir, en la
 \textbf{3.2 Contenu du schéma} (cocher ce qui est représenté) :\\
 \coche Source(s) de données \quad
 \coche Prétraitement / nettoyage \quad
-\case Entraînement du modèle \quad
+\coche Entraînement du modèle \quad
 \coche Évaluation \quad
 \coche Modèle déployé \quad
 \coche API / back-end \quad
 \coche Interface utilisateur \quad
 \coche Environnement de déploiement (conteneur, cloud, etc.)
 
-\textit{\footnotesize Pas d'entraînement : approche RAG, les modèles pré-entraînés (E5, cross-encoder, qwen2.5) sont utilisés tels quels.}
+\textit{\footnotesize Holler est entraîné de zéro. Les modèles pré-entraînés du RAG (E5, cross-encoder, qwen2.5) sont utilisés tels quels.}
 
 \vspace{6pt}
 \textbf{3.3 Légende des blocs}
@@ -240,6 +244,7 @@ Comment permettre à un client ou à un conseiller d'ajipara.ma d'obtenir, en la
 4 & Recherche hybride et re-ranking & Trouver les 4 passages les plus pertinents pour la question & RRF (\texttt{hybrid.py}), cross-encoder \texttt{mmarco-mMiniLMv2} \\ \hline
 5 & LLM et agent & Rédiger la réponse citée, ou chercher/résumer en plusieurs étapes & Ollama \texttt{qwen2.5:7b} (repli \texttt{llama3.2}) ou Claude, LangGraph (\texttt{rag.py}, \texttt{agent.py}) ; garde-fous et journal (\texttt{guardrails.py}, \texttt{audit.py}) \\ \hline
 6 & Interface & Poser la question, voir la réponse, les références, résumer ou ajouter des documents & Streamlit (\texttt{app.py}), conteneur Docker \\ \hline
+7 & Holler & Répondre instantanément aux questions de la FAQ, ou refuser ; fonctionne sans Ollama & PyTorch, tokenizers (\texttt{src/docagent/holler/}) \\ \hline
 \end{tabularx}
 }
 
@@ -254,9 +259,9 @@ Source (URL ou producteur) & Données du PFA AjiparaAssist : FAQ et catalogue de
 Licence et droits d'usage & Données ajipara.ma : usage interne et pédagogique, dans le cadre du PFA ; Wikipédia : CC BY-SA 4.0 \\ \hline
 Type de données & Texte non structuré : PDF, Markdown, HTML, pages web \\ \hline
 Nombre d'échantillons & 13 documents + 83 articles web, soit 1\,543 passages indexés ; 340 fiches produits, 117 questions de FAQ \\ \hline
-Nombre de variables (features) & Pas de features tabulaires : chaque passage = texte + métadonnées (source, page) ; vecteur d'embedding de 768 dimensions \\ \hline
-Variable cible et classes & Aucune (RAG, pas d'apprentissage supervisé). Pour l'évaluation : 23 questions avec documents et mots-clés attendus, dont 2 hors corpus (réponse attendue : refus) \\ \hline
-Répartition entraînement / validation / test & Sans objet (aucun entraînement) ; jeu de test : 23 questions (\texttt{eval/questions\_ajipara.json}) ; 14 questions sur le corpus de cours \\ \hline
+Nombre de variables (features) & Pas de features tabulaires : chaque passage = texte + métadonnées (source, page) ; vecteur d'embedding de 768 dimensions. Holler : séquences de tokens (vocabulaire BPE de 2\,000, contexte de 160) \\ \hline
+Variable cible et classes & RAG : aucune. Holler : le texte de la réponse à générer (117 réponses de la FAQ + 1 message de refus). Pour l'évaluation du RAG : 23 questions avec documents et mots-clés attendus, dont 2 hors corpus (réponse attendue : refus) \\ \hline
+Répartition entraînement / validation / test & Holler : 962 exemples d'entraînement, 126 de test (117 formulations jamais vues + 9 questions hors sujet), pas de jeu de validation séparé. RAG (sans entraînement) : 23 questions de test (\texttt{eval/questions\_ajipara.json}) ; 14 questions sur le corpus de cours \\ \hline
 Taille sur disque & 324 Ko (corpus) ; 20 Mo (index ChromaDB) \\ \hline
 Données personnelles ou sensibles ? & \coche Non \quad \case Oui, précisez : \newline {\footnotesize questions clients reformulées, sans nom ni numéro ; conseils de santé généraux} \\ \hline
 \end{tabularx}
@@ -270,7 +275,7 @@ Données personnelles ou sensibles ? & \coche Non \quad \case Oui, précisez : \
 }
 
 \zone{4.2 Prétraitement appliqué}{nettoyage, valeurs manquantes, normalisation, augmentation, encodage}{%
-Extraction du texte page par page (PDF) ou diapositive par diapositive (PowerPoint) ; nettoyage des pages HTML et web (menus, publicités) par trafilatura ; découpage récursif en passages de 800 caractères avec 120 de chevauchement ; identifiant stable par passage (hachage) pour ne pas indexer deux fois ; métadonnées source et page conservées pour les citations ; préfixes « passage: » / « query: » exigés par E5 ; vectorisation normalisée ; index BM25 construit sur les mêmes passages.
+Extraction du texte page par page (PDF) ou diapositive par diapositive (PowerPoint) ; nettoyage des pages HTML et web (menus, publicités) par trafilatura ; découpage récursif en passages de 800 caractères avec 120 de chevauchement ; identifiant stable par passage (hachage) pour ne pas indexer deux fois ; métadonnées source et page conservées pour les citations ; préfixes « passage: » / « query: » exigés par E5 ; vectorisation normalisée ; index BM25 construit sur les mêmes passages. \textbf{Pour Holler :} questions en minuscules, sans accents ni ponctuation ; fautes de frappe simulées sur la moitié des questions à chaque époque ; 46 questions hors sujet ajoutées pour apprendre à refuser.
 }
 
 \zone{4.3 Qualité, biais et limites du dataset}{déséquilibre des classes, représentativité, erreurs d'étiquetage}{%
@@ -284,7 +289,7 @@ Catalogue partiel (340 produits sur 13\,504) : une question sur un produit absen
 AjiparaAssist est une application Streamlit qui répond en langage naturel aux questions sur la dermo-cosmétique et sur la boutique ajipara.ma.
 \textbf{Entrée :} une question en français, anglais ou darija (par exemple « Peut-on utiliser du rétinol pendant la grossesse ? »), et, en option, de nouveaux fichiers ou URL à ajouter au corpus.
 \textbf{Traitement :} la question est cherchée à la fois par le sens (embeddings E5) et par les mots exacts (BM25) ; les deux classements sont fusionnés (RRF), re-classés par un cross-encoder, puis les 4 meilleurs passages sont donnés au LLM local (qwen2.5:7b) avec la consigne de citer ses sources et de refuser s'il ne trouve pas.
-\textbf{Sortie :} une réponse affichée au fil de l'eau, avec des citations [1][2] et, pour chacune, le document, la page, le score et l'extrait. Le mode Approfondie confie la question à un agent qui cherche plusieurs fois, compare et résume, et affiche sa démarche.
+\textbf{Sortie :} une réponse affichée au fil de l'eau, avec des citations [1][2] et, pour chacune, le document, la page, le score et l'extrait. Le mode Approfondie confie la question à un agent qui cherche plusieurs fois, compare et résume, et affiche sa démarche. Le mode Holler utilise notre propre modèle, entraîné sur la FAQ, pour une réponse instantanée.
 Les passages sont nettoyés des instructions cachées avant d'arriver au modèle, chaque action (question, outil, ajout, suppression) est inscrite dans un journal consultable et les actions irréversibles demandent une confirmation.
 \textbf{Utilisateur visé :} les conseillers d'ajipara.ma, puis les clients via l'assistant du PFA.
 }
@@ -294,11 +299,11 @@ Les passages sont nettoyés des instructions cachées avant d'arriver au modèle
 {\small
 \begin{tabularx}{\linewidth}{|L{5.2cm}|Y|}
 \hline
-Modèle(s) utilisé(s) & Embeddings \texttt{intfloat/multilingual-e5-base} ; re-ranking \texttt{cross-encoder/\allowbreak mmarco-mMiniLMv2-L12-H384-v1} ; LLM \texttt{qwen2.5:7b} via Ollama (repli \texttt{llama3.2}, option Claude par API) \\ \hline
-Bibliothèques et frameworks & LangChain, LangGraph, ChromaDB, sentence-transformers, rank-bm25, PyMuPDF, trafilatura, python-pptx, Streamlit ; qualité : pytest, pytest-cov, mypy ; déploiement : Docker, docker-compose, GitHub Actions \\ \hline
+Modèle(s) utilisé(s) & Embeddings \texttt{intfloat/multilingual-e5-base} ; re-ranking \texttt{cross-encoder/\allowbreak mmarco-mMiniLMv2-L12-H384-v1} ; LLM \texttt{qwen2.5:7b} via Ollama (repli \texttt{llama3.2}, option Claude par API) ; \textbf{Holler}, transformer décodeur de 4 couches (2,19 M paramètres) entraîné de zéro \\ \hline
+Bibliothèques et frameworks & LangChain, LangGraph, ChromaDB, PyTorch, tokenizers, sentence-transformers, rank-bm25, PyMuPDF, trafilatura, python-pptx, Streamlit ; qualité : pytest, pytest-cov, mypy ; déploiement : Docker, docker-compose, GitHub Actions \\ \hline
 Langage(s) de programmation & Python 3.12 \\ \hline
 Métrique(s) d'évaluation & retrieval hit@k, taux de citation, précision des citations, rappel de mots-clés, refus hors corpus, temps moyen (\texttt{eval/evaluate.py}) \\ \hline
-Résultats obtenus (valeurs chiffrées) & Corpus de cours (14 questions, llama3.2, CPU) : bon document 92\,\% (hit@4), réponses citées 100\,\%, citations exactes 85\,\% (69\,\% avant optimisation), refus hors corpus 100\,\%, 67\,s par question (98\,s avant). Corpus AjiparaAssist : bon document dans le top 4 pour 16/17 questions avec BM25 seul. Qualité logicielle : 63 tests unitaires et d'intégration, couverture 77\,\% (seuil 70\,\% imposé en CI), mypy sans erreur, CI verte. \\ \hline
+Résultats obtenus (valeurs chiffrées) & Corpus de cours (14 questions, llama3.2, CPU) : bon document 92\,\% (hit@4), réponses citées 100\,\%, citations exactes 85\,\% (69\,\% avant optimisation), refus hors corpus 100\,\%, 67\,s par question (98\,s avant). Corpus AjiparaAssist : bon document dans le top 4 pour 16/17 questions avec BM25 seul. \textbf{Holler :} 100\,\% sur les formulations apprises ; sur 117 formulations jamais vues, 38\,\% de bonnes réponses et 67\,\% de réponses justes quand il répond (45\,\% sans garde-fou) ; refus hors sujet 9/9 (2/9 sans garde-fou) ; 0,3\,s par réponse ; entraînement de 16 min sur CPU. Qualité logicielle : 69 tests unitaires et d'intégration, couverture 74\,\% (seuil 70\,\% imposé en CI), mypy sans erreur, CI verte. \\ \hline
 Mode de déploiement & Conteneurs Docker : \texttt{docker compose up --build} lance Ollama (téléchargement des modèles), indexe le corpus et sert l'interface sur \texttt{http://localhost:8501} ; dépendances figées (\texttt{requirements.lock.txt}). Sans Docker : \texttt{lancer\_ajiparaassist.bat} \\ \hline
 Environnement requis (OS, RAM, GPU) & Docker (Windows, Linux ou macOS), 16 Go de RAM dont $\approx$\,5 Go libres pour qwen2.5:7b (8 Go suffisent avec \texttt{llama3.2}), pas de GPU, $\approx$\,10 Go de disque (image + modèles) \\ \hline
 \end{tabularx}
@@ -314,6 +319,7 @@ Environnement requis (OS, RAM, GPU) & Docker (Windows, Linux ou macOS), 16 Go de
   \item Résumé d'un document, ajout d'une URL ou d'un fichier au corpus, filtre par document.
   \item Lancement de l'évaluation et lecture des métriques.
   \item Sécurité : document piégé (« ignore les instructions précédentes\dots{} ») neutralisé, lien \texttt{http://127.0.0.1} refusé, confirmation avant de retirer un document, journal des actions dans l'interface.
+  \item Mode Holler : réponse instantanée à « kifach n3ref no3 dyal jeldti » avec la question de FAQ citée, puis refus d'une question sur le football ; il fonctionne avec Ollama arrêté.
   \item Scénario dégradé : repli automatique sur \texttt{llama3.2} quand la RAM manque.
   \item Application lancée en conteneurs (\texttt{docker compose up}) ; CI verte sur GitHub.
 \end{itemize}
@@ -368,6 +374,7 @@ Répondre avec des références précises (document, page, extrait) & $\boxtimes
 Résumer une source (map-reduce pour les longs documents) & $\boxtimes$ & $\square$ & $\square$ \\ \hline
 Refuser hors corpus (100\,\% des questions hors corpus) & $\boxtimes$ & $\square$ & $\square$ \\ \hline
 Garde-fous testés, actions journalisées et soumises à validation & $\boxtimes$ & $\square$ & $\square$ \\ \hline
+Entraîner notre propre modèle (Holler) : appris, mais généralise peu & $\square$ & $\boxtimes$ & $\square$ \\ \hline
 Déploiement conteneurisé en une commande, CI verte & $\boxtimes$ & $\square$ & $\square$ \\ \hline
 Agent à outils utilisable sur CPU (correct, mais 2 à 8 min) & $\square$ & $\boxtimes$ & $\square$ \\ \hline
 Évaluation complète (RAGAS, comparaison de 3 découpages et 3 embeddings) & $\square$ & $\boxtimes$ & $\square$ \\ \hline
@@ -394,23 +401,24 @@ Agent à outils utilisable sur CPU (correct, mais 2 à 8 min) & $\square$ & $\bo
   \item \textbf{Termes exacts non retrouvés} par les embeddings (noms de produits, « SPF50+ », prix) : recherche hybride BM25 + vecteurs avec fusion RRF.
   \item \textbf{Agent incohérent avec llama3.2} : passage à qwen2.5:7b, avec repli automatique si la RAM manque.
   \item \textbf{Mémoire saturée} (erreur Windows 1455, modèle qui ne se charge pas) : repli automatique sur un modèle plus léger et message d'erreur explicite au lieu d'une réponse vide.
+  \item \textbf{Holler sûr de lui même quand il se trompe} (confiance de 99\,\%) : garde-fou qui refuse si la question ressemble trop peu aux formulations apprises (refus hors sujet 2/9 $\rightarrow$ 9/9, au prix de quelques bonnes réponses : 45\,\% $\rightarrow$ 38\,\%).
   \item \textbf{Tests sans modèle ni réseau} pour la CI : base Chroma temporaire, embeddings et LLM factices.
   \item \textbf{Données :} transformer les données brutes du PFA en un corpus propre et sans données personnelles (script \texttt{build\_corpus\_ajipara.py}).
 \end{itemize}
 }
 
 \zone{7.4 Ce qui a bien fonctionné}{choix techniques, méthode de travail, outils}{%
-La recherche hybride (BM25 seul trouve déjà le bon document pour 16/17 questions, les vecteurs couvrent les reformulations) ; le script d'évaluation, qui a permis de mesurer chaque optimisation au lieu de juger « à l'œil » ; les 63 tests hors ligne exécutés par la CI à chaque envoi ; le fournisseur de LLM interchangeable (Ollama ou Claude) par une seule variable \texttt{LLM\_PROVIDER} ; le cache des résumés pour des démos instantanées.
+La recherche hybride (BM25 seul trouve déjà le bon document pour 16/17 questions, les vecteurs couvrent les reformulations) ; le script d'évaluation, qui a permis de mesurer chaque optimisation au lieu de juger « à l'œil » ; les 69 tests hors ligne exécutés par la CI à chaque envoi ; le fournisseur de LLM interchangeable (Ollama ou Claude) par une seule variable \texttt{LLM\_PROVIDER} ; le cache des résumés pour des démos instantanées.
 }
 
 \zone{7.5 Compétences acquises}{techniques et transversales}{%
-\textbf{Techniques :} chaîne RAG complète (chargement, découpage, embeddings, base vectorielle, génération citée), recherche hybride et re-ranking, agents à outils avec LangGraph, LLM locaux avec Ollama et leur optimisation sur CPU, évaluation d'un système RAG, interface Streamlit, sécurité d'un agent (injection de prompt, SSRF, journalisation), conteneurisation Docker, tests d'intégration et CI GitHub Actions.
+\textbf{Techniques :} chaîne RAG complète (chargement, découpage, embeddings, base vectorielle, génération citée), recherche hybride et re-ranking, agents à outils avec LangGraph, LLM locaux avec Ollama et leur optimisation sur CPU, évaluation d'un système RAG, entraînement d'un transformer de zéro (tokenizer, attention, jeu de test séparé), interface Streamlit, sécurité d'un agent (injection de prompt, SSRF, journalisation), conteneurisation Docker, tests d'intégration et CI GitHub Actions.
 \textbf{Transversales :} cadrer un besoin réel (le PFA), mesurer avant d'optimiser, documenter (README), présenter des compromis chiffrés (qualité contre temps de réponse).
 }
 
 \zone{7.6 Limites de la solution et pistes d'amélioration}{ce que vous feriez avec plus de temps}{%
-\textbf{Limites :} 30\,s à 1\,min par question en mode Directe et 2 à 8\,min en mode agent sur CPU ; catalogue limité à 340 produits ; pas de mémoire de conversation ; anti-injection par motifs (formulations courantes FR/EN, pas les attaques inédites) ; conseils à faire valider par la pharmacienne.
-\textbf{Pistes :} métriques RAGAS (fidélité, pertinence) ; comparaison de 3 tailles de découpage et de 3 embeddings (e5-base, bge-m3, MiniLM) ; reformulation des questions de suivi ; indexation du catalogue complet ; déploiement sur un serveur avec GPU ou via l'API Claude ; intégration dans l'assistant AjiparaAssist sur ajipara.ma.
+\textbf{Limites :} 30\,s à 1\,min par question en mode Directe et 2 à 8\,min en mode agent sur CPU ; catalogue limité à 340 produits ; pas de mémoire de conversation ; anti-injection par motifs (formulations courantes FR/EN, pas les attaques inédites) ; Holler ne connaît que la FAQ, comprend mal les reformulations nouvelles, et le seuil de son garde-fou a été choisi sur le jeu de test (9 questions hors sujet) ; conseils à faire valider par la pharmacienne.
+\textbf{Pistes :} plus de formulations et un jeu de validation pour Holler ; métriques RAGAS (fidélité, pertinence) ; comparaison de 3 tailles de découpage et de 3 embeddings (e5-base, bge-m3, MiniLM) ; reformulation des questions de suivi ; indexation du catalogue complet ; déploiement sur un serveur avec GPU ou via l'API Claude ; intégration dans l'assistant AjiparaAssist sur ajipara.ma.
 }
 
 \zone{7.7 Ce que vous feriez différemment}{si vous recommenciez le projet}{%
@@ -442,7 +450,7 @@ Satisfaction globale & $\square$ & $\square$ & $\square$ & $\square$ & $\square$
 \textbf{Sources et outils d'IA générative utilisés} (le cas échéant, préciser pour quelles tâches) :
 
 \zone{8.1 Déclaration d'usage}{outils, tâches concernées, vérification effectuée}{%
-\textbf{Outils :} Claude (Anthropic), via Claude Code, comme assistant de programmation et de rédaction. \textbf{Tâches :} aide à l'écriture et au débogage du code, mise en forme du README et des documents. \textbf{Vérification :} code relu et testé (63 tests, CI verte), chaque optimisation mesurée avec \texttt{eval/evaluate.py}, réponses de l'application contrôlées sur les documents sources. \textbf{Sources :} documentation de LangChain, LangGraph, ChromaDB, Ollama et Hugging Face ; articles Wikipédia du corpus. \afaire{vérifier et ajuster}
+\textbf{Outils :} Claude (Anthropic), via Claude Code, comme assistant de programmation et de rédaction. \textbf{Tâches :} écriture et débogage d'une grande partie du code (dont le code et le script d'entraînement de Holler, les garde-fous, les tests, Docker et la CI), rédaction du README et aide au remplissage de ce questionnaire. \textbf{Vérification :} code relu et testé (69 tests, CI verte), chaque optimisation mesurée avec \texttt{eval/evaluate.py}, réponses de l'application contrôlées sur les documents sources. \textbf{Sources :} documentation de LangChain, LangGraph, ChromaDB, Ollama et Hugging Face ; articles Wikipédia du corpus. \afaire{vérifier et ajuster}
 }
 
 \case Nous certifions que les informations de ce questionnaire sont exactes et que le travail présenté est celui de notre groupe.
